@@ -144,6 +144,7 @@ textarea{display:block;width:100%;resize:vertical;min-height:104px;border:1.5px 
 #pad,#back{display:none}
 @media(pointer:coarse){#pad{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:8px}#pad button{padding:0;background:#fff;box-shadow:inset 0 0 0 1.5px #c3ccd3;font-size:18px;touch-action:manipulation}#pad button:nth-child(6){grid-row:span 2;min-height:100%}.type button{display:none}}
 #sky,#gl{height:100lvh}
+@media(min-width:821px) and (max-height:820px){.card{top:72px;padding:22px 28px}}
 @media(max-width:820px),(max-height:500px){
 #lift{display:none}
 .floor{min-height:0;padding-block:22svh 0}
@@ -214,7 +215,7 @@ textarea{display:block;width:100%;resize:vertical;min-height:104px;border:1.5px 
 <section class="floor stop" id="floor-6" style="--c:#b9a3ff"><article class="card"><div class="tale">
 <span class="when">Projects</span>
 <h2>Welcome to my office</h2>
-<p>The laptop, the receipt scanner and the plant are projects I made. Choose one to see it working.</p>
+<p>The laptop, the receipt scanner and the plant are projects I made. Choose one to see it working. Lily and Luna, the interns, are around here somewhere.</p>
 </div><div class="stage"><div id="projects"><div class="pj"><h3>Shoreline</h3><a href="https://github.com/ricardogontarz/shoreline-releases/releases/latest">Download it</a><p>A Mac app that turns the edges of the trackpad into controls and shows what is happening in an island at the top of the screen.</p></div><div class="pj"><h3>Receipt reader</h3><a href="https://github.com/ricardogontarz/TCC">See the code</a><p>An AI tool that reads scanned receipts and improves with each one a person checks.</p></div><div class="pj"><h3>Balanced tree</h3><button class="see">See it work</button><p>A search tree that rearranges itself to stay quick to search.</p></div><button id="back">All projects</button></div>
 </div></article></section>
 
@@ -231,6 +232,10 @@ textarea{display:block;width:100%;resize:vertical;min-height:104px;border:1.5px 
 </main>
 
 <script>const PT={
+"Lily": "Lily",
+"Luna": "Luna",
+"Lily, intern. Looking for a better place to nap.": "Lily, estagiária. Procurando um lugar melhor para cochilar.",
+"You found Luna! Our other intern is off to hide again.": "Você achou a Luna! A outra estagiária já vai se esconder de novo.",
 "See it work": "Ver funcionando",
 "Tell me about it. I'd like to hear what you're building.": "Me conta. Quero saber o que você está construindo.",
 "A job": "Uma vaga",
@@ -277,7 +282,7 @@ textarea{display:block;width:100%;resize:vertical;min-height:104px;border:1.5px 
 "Every field right on {} of 100 receipts before, and {} with examples.": "Todos os campos certos em {} de 100 recibos antes, e em {} com exemplos.",
 "Projects": "Projetos",
 "Welcome to my office": "Boas-vindas ao meu escritório",
-"The laptop, the receipt scanner and the plant are projects I made. Choose one to see it working.": "O notebook, o scanner de recibos e a planta são projetos que eu fiz. Escolha um para ver funcionando.",
+"The laptop, the receipt scanner and the plant are projects I made. Choose one to see it working. Lily and Luna, the interns, are around here somewhere.": "O notebook, o scanner de recibos e a planta são projetos que eu fiz. Escolha um para ver funcionando. As estagiárias, Lily e Luna, estão por aí.",
 "See the code": "Ver o código",
 "Download it": "Baixar",
 "Open it": "Abrir",
@@ -509,6 +514,7 @@ const glass=new THREE.MeshStandardMaterial({color:'#bfe6f7',transparent:true,opa
 const sheet=(x,y,z,p,s=1)=>{const g=group(p);g.position.set(x,y,z);g.scale.setScalar(s);box(.72,.03,.96,'#fff',0,0,0,g);for(let i=0;i<4;i++)box(i?.5:.3,.02,.06,i===3?'#ff5a1f':'#8b98a5',0,.025,-.3+i*.19,g,false);return live(g)};
 const moves=[];let hover=-1;const focus=new THREE.Vector3(),tipAt=new THREE.Vector3();
 const st=app.floors,glow=(c,e=c)=>new THREE.MeshStandardMaterial({color:c,emissive:e,emissiveIntensity:0,roughness:.6});
+const pets=[];let hoverPet=-1,talk=null;
 const props=[],prop=(r,x,y,z,h=.7,w=.7,d=w)=>{const g=live(group(r));g.position.set(x,y,z);const hit=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshBasicMaterial({visible:false}));hit.position.y=h/2;g.add(hit);g.userData={p:props.length,y,h};props.push(g);return g};
 const rooms=[
 // 1. Lecture room: columns that really get sorted
@@ -548,8 +554,36 @@ g=deco(-2.5,1.35,-2.42);box(.72,.56,.05,'#7b5634',0,0,0,g);box(.62,.46,.02,'#fff
 g=deco(.55,2.02,-2.42);cyl(.21,.05,ink,0,0,0,g,32).rotation.x=Math.PI/2;cyl(.18,.02,'#fff',0,0,.03,g,32).rotation.x=Math.PI/2;const hand=(l,w,c)=>{const q=live(group(g));q.position.z=.05;box(w,l,.01,c,0,l/2-.01,0,q,false);return q},hh=hand(.1,.025,ink),mm=hand(.15,.018,'#ff5a1f');
 g=deco(.75,.47,.95);cyl(.17,.06,ink,0,.03,0,g);cyl(.03,.2,ink,0,.12,0,g,8);const globe=live(group(g));globe.position.y=.44;globe.rotation.z=-.3;add(new THREE.SphereGeometry(.25,24,18),'#5f92f7',0,0,0,globe);[[.2,.06,.1],[-.12,.12,.17],[-.16,-.05,-.13],[.08,-.14,-.17]].forEach(([x,y,z],i)=>add(new THREE.SphereGeometry(.12+i*.012,12,8),'#4f9b5c',x*.72,y*.8,z*.72,globe));
 g=deco(-.25,.47,1.1);box(.5,.07,.36,'#45b9b9',0,.035,0,g);box(.46,.06,.34,'#ffc93d',.02,.1,0,g).rotation.y=.2;box(.4,.05,.3,'#fff7ee',0,.155,0,g).rotation.y=-.15;
-g=deco(-.42,Y,-.85);cyl(.1,.2,'#fff',0,.1,0,g);cyl(.088,.02,'#5a3a26',0,.195,0,g);add(new THREE.TorusGeometry(.06,.018,8,16),'#fff',.11,.11,0,g);const puff=[0,1].map(()=>live(add(new THREE.SphereGeometry(.035,8,6),'#fff',0,.3,0,g,false)));
-g=deco(2.25,.02,1.35);g.rotation.y=-.7;cyl(.46,.12,'#5f92f7',0,.06,0,g,32);const cat=live(add(new THREE.SphereGeometry(.24,18,14),'#ff8a5c',0,.24,0,g));const face=group(g);face.position.set(.25,.24,.1);add(new THREE.SphereGeometry(.14,16,12),'#ff8a5c',0,0,0,face);for(const z of [-.08,.08])add(new THREE.ConeGeometry(.05,.1,4),'#ff8a5c',0,.13,z,face);const tail=add(new THREE.TorusGeometry(.24,.045,8,20,2.6),'#f6efe2',-.02,.16,0,g);tail.rotation.x=Math.PI/2;
+g=deco(-.48,Y,-1.45);cyl(.1,.2,'#fff',0,.1,0,g);cyl(.088,.02,'#5a3a26',0,.195,0,g);add(new THREE.TorusGeometry(.06,.018,8,16),'#fff',.11,.11,0,g);const puff=[0,1].map(()=>live(add(new THREE.SphereGeometry(.035,8,6),'#fff',0,.3,0,g,false)));
+g=deco(2.25,.02,1.35);g.rotation.y=-.7;cyl(.46,.12,'#5f92f7',0,.06,0,g,32);g=deco(1.35,.02,2.05);g.rotation.y=.3;for(const [w,d,x,z] of [[.62,.03,0,.24],[.62,.03,0,-.24],[.03,.5,.3,0],[.03,.5,-.3,0]])box(w,.34,d,'#c99a63',x,.17,z,g);for(const [x,z,a,w,d] of [[0,.275,1.35,.6,.16],[0,-.33,.5,.6,.2]]){const q=box(w,.02,d,'#d9ae78',x,z>0?.27:.385,z,g);q.rotation.x=a}box(.12,.09,.01,'#ff5a1f',.16,.2,.26,g);
+// The interns. Lily (round, tabby) lies down anywhere and comes to look at whatever is open. Luna (slim, blue point) hides, and runs when found
+const cat=c=>{const g=live(group(r)),body=live(group(g)),head=live(group(g)),eyes=live(group(head)),tail=live(group(body)),L=.25*c.long,W=.135*c.wide,V=.125*c.wide,ball=(q,k,x,y,z,a,b,d,o)=>{const m=add(new THREE.SphereGeometry(1,16,12),k,x,y,z,o);m.scale.set(a,b,d);return m};
+ball(body,c.fur,0,0,0,W,V,L,body);ball(body,c.belly,0,-V*.25,L*.35,W*.8,V*.8,L*.62,body);
+if(c.stripes)for(const z of [-.7,-.42,-.14,.14,.42]){const f=Math.sqrt(1-z*z);ball(body,c.dark,0,V*f*.2,z*L,W*f*.93,V*f*.86,.011+.004*(1-Math.abs(z)),body)}
+ball(head,c.fur,0,0,0,.105*c.face,.095*c.face,.1,head);if(c.stripes)for(const q of [-1,1])for(const y of [-.03,.004])box(.006,.01,.05,c.dark,q*.119,y,.03,head,false).rotation.x=.2;ball(head,c.mask,0,-.012,.03,.078*c.face,.068,.078,head);ball(head,c.muzzle,-.022,-.034,.09,.03,.024,.026,head);ball(head,c.muzzle,.022,-.034,.09,.03,.024,.026,head);ball(head,c.nose,0,-.016,.112,.012,.009,.009,head);
+for(const q of [-1,1]){const e=add(new THREE.ConeGeometry(.04,.085,4),c.ear,q*.062*c.face,.098,-.005,head);e.rotation.set(-.1,Math.PI/4,-q*.28);const n=add(new THREE.ConeGeometry(.022,.055,4),'#e8b0a4',q*.061*c.face,.093,.016,head);n.rotation.set(-.1,Math.PI/4,-q*.28);
+ball(eyes,c.eye,q*.04*c.face,.012,.092,.019,.019,.009,eyes);ball(eyes,'#14202b',q*.04*c.face,.012,.1,.007,.014,.005,eyes);for(const y of [-.03,-.042]){const h=box(.075,.003,.003,'#fff',q*.075,y,.09,head,false);h.rotation.z=q*(y+.036)*14}}
+for(const x of [-.026,0,.026])box(.009,.045,.012,c.dark,x,.072,.07,head).rotation.x=-.75;
+const collar=add(new THREE.TorusGeometry(.066*c.wide**.5,.011,8,22),c.collar,0,-.075,-.035,head);collar.rotation.x=1.25;ball(head,'#ffc93d',0,-.107,.05,.014,.014,.014,head);
+const curve=new THREE.CatmullRomCurve3([[0,0,0],[0,.03,-.09],[.02,.11,-.17],[.05,.21,-.18],[.08,.27,-.14]].map(q=>new THREE.Vector3(...q)));add(new THREE.TubeGeometry(curve,18,.021*c.wide**.5,8),c.tail,0,0,0,tail);ball(tail,c.dark,.08,.27,-.14,.025,.03,.025,tail);tail.position.set(0,.02,-L*.92);
+const legs=[[-1,1],[1,1],[-1,-1],[1,-1]].map(([x,z])=>{const q=live(group(g));q.position.set(x*W*.55,.15,z*L*.55);add(new THREE.CapsuleGeometry(.024*c.wide**.4,.1,4,8),c.leg,0,-.075,0,q);return q}),paws=live(group(g));for(const x of [-.045,.045])ball(paws,c.leg,x,.028,L*.95,.03,.025,.06,paws);
+const hit=new THREE.Mesh(new THREE.BoxGeometry(.42,.46,.7),new THREE.MeshBasicMaterial({visible:false}));hit.position.y=.2;g.add(hit);
+const o={...c,g,body,head,eyes,tail,legs,paws,L,V,from:c.spots[0],to:c.spots[0],at:-99,took:.01,next:c.wait,up:0,sit:c.spots[0][5]||0,turn:c.spots[0][3]};g.userData.pet=pets.length;g.position.set(...o.to);pets.push(o);
+o.go=(spot,t)=>{o.from=[g.position.x,g.position.y,g.position.z,g.rotation.y];o.to=spot;o.at=t;o.took=Math.max(.45,Math.hypot(spot[0]-o.from[0],spot[2]-o.from[2])/c.speed);o.next=t+o.took+c.wait*(.8+Math.random()*.5)};
+o.roam=t=>{const free=c.spots.filter(q=>q!==o.to&&!(q[4]===st.pick&&st.pick>=0));o.go(free[Math.random()*free.length|0],t)};
+o.move=(t,q)=>{const u=clamp((t-o.at)/o.took),e=ease(u),a=o.from,b=o.to,run=u<1&&t>o.at&&!calm,high=Math.max(a[1],b[1])>.1,lift=high?.32+Math.abs(b[1]-a[1])*.25:.02;
+g.position.set(mix(a[0],b[0],e),mix(a[1],b[1],e)+(run?Math.sin(u*Math.PI)*lift:0),mix(a[2],b[2],e));let w=run?Math.atan2(b[0]-a[0],b[2]-a[2]):b[3],d=((w-g.rotation.y+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;g.rotation.y+=d*(calm?1:Math.min(1,q*1.4));
+o.up=mix(o.up,run?1:0,calm?1:Math.min(1,q*1.8));const y=mix(V*.95,.2+V*.25,o.up),breath=Math.sin(t*c.breath)*.02;body.position.y=y;body.scale.set(1+(1-o.up)*.08*c.wide+breath,1-(1-o.up)*.06+breath,1);
+const sit=o.sit=mix(o.sit,run?0:b[5]||0,calm?1:Math.min(1,q*1.1));body.rotation.x=-1.15*sit;body.position.y+=.1*sit;body.position.z=-.06*sit;
+const peek=c.shy&&!run?sit>.5?(calm?0:-Math.max(0,Math.sin(t*.6))*.13):Math.max(0,Math.sin(t*.9))*.05:0,look=run?0:Math.sin(t*.55+c.wide)*.45;head.position.set(0,mix(y+V*.62+o.up*.03,.45,sit)+peek,mix(L*.86,.05,sit));paws.position.set(0,.325*sit+Math.min(0,peek)*sit*.9,mix(0,-.02,sit));head.rotation.set(run?0:.08+Math.sin(t*.7)*.06,look,run?0:Math.sin(t*.4)*.12);
+const nap=!c.shy&&!run&&st.pick<0&&Math.sin(t*.35)>.1;eyes.scale.y=mix(eyes.scale.y,nap?.12:Math.sin(t*1.3+c.wide*3)>.985?.1:1,calm?1:Math.min(1,q*2.4));
+tail.rotation.set(mix(-1.25,.1,o.up),(1-o.up)*.7+Math.sin(t*(run?9:1.5))*.25,Math.sin(t*1.5)*.1);legs.forEach((m,i)=>{m.visible=o.up>.25;m.rotation.x=Math.sin(t*c.speed*7+(i===0||i===3?0:Math.PI))*.7*o.up});paws.visible=o.up<=.25};
+return o};
+const lily=cat({name:'Lily',fur:'#83766a',dark:'#38312c',belly:'#ab9d8d',mask:'#978878',muzzle:'#fff3e6',nose:'#d9805f',ear:'#7a6956',eye:'#b9cf6e',tail:'#6f604f',leg:'#a08c75',collar:'#ff5a1f',stripes:true,wide:1.2,long:1.02,face:1.2,speed:1.15,wait:8,breath:1.5,
+spots:[[2.25,.14,1.35,-.5],[.3,.47,1.08,.5],[-.95,.05,1.6,.9],[-1.28,.87,-.98,.35,0],[.35,.05,2.2,-.4],[-.25,.65,1.1,.6]]}),peeks=[[-.42,.8,-.86,-.55],[.86,.8,-.7,-.25],[1.5,.02,-.8,.5]];
+const luna=cat({name:'Luna',fur:'#c0b6ac',dark:'#5f5b64',belly:'#d3cac0',mask:'#7b767d',muzzle:'#c9c0ba',nose:'#8a6258',ear:'#6c6870',eye:'#6fb1ee',tail:'#77727a',leg:'#837e85',collar:'#2f6fed',wide:.84,long:1.06,face:.94,speed:3.3,wait:13,breath:2.2,shy:true,
+spots:[[1.35,.02,2.03,.3,-1,1],[.95,.02,-1.15,-.1],[.25,.02,1.05,.3],[2.62,.02,-1.35,-.7],[-1.7,.02,-1.1,.4]]});
+app.pets=pets;
 
 // Shoreline: a finger works the trackpad edges and the screen answers
 g=prop(r,-1.28,Y,-1.15,.85,1.2,.8);g.userData.view=[-1.28,1.2,-1.1,3.1,4.7];
@@ -592,14 +626,14 @@ return done?'Balanced: any number is found in 3 steps or fewer':st.turn?'It turn
 
 props.forEach(q=>{q.userData.dot=add(new THREE.SphereGeometry(.045,10,8),new THREE.MeshBasicMaterial({color:'#fff'}),0,q.userData.h+.1,0,q,false);live(q.userData.dot)});
 let was=-1,begin=0,odd=0,sayMac='',sayRead='';
-moves[5]=(t,q)=>{const pick=st.pick;if(pick!==was){was=pick;begin=t;if(pick===0&&!calm)app.macMode(0,t)}const e=t-begin;odd++;
+moves[5]=(t,q)=>{const pick=st.pick;if(pick!==was){was=pick;begin=t;if(pick===0&&!calm)app.macMode(0,t);if(!calm){if(pick>=0)lily.go(peeks[pick],t);else lily.next=t+4}}const e=t-begin;odd++;
 if(calm||pick===0||pick<0&&odd%4===0){const m=app.macStep(calm?null:t),n=m.mode,u=m.u;app.macPaint(lap.x,t);lap.tex.needsUpdate=true;sayMac=app.macSaid[n];keys.emissiveIntensity=m.keys*1.4;edges.forEach((o,i)=>o.material.emissiveIntensity=i===n?1:0);
 const X=n===0?-.43:n===1?.43:n<4?mix(-.34,.34,u):Math.sin(u*3)*.15,Z=n===0?mix(.7,1.02,u):n===1?mix(1.02,.7,u):n===2?.65:n===3?1.07:.86,k=calm?1:Math.min(1,q*2.1);tipf.position.x=mix(tipf.position.x,X,k);tipf.position.z=mix(tipf.position.z,Z,k)}
 if(calm||pick===1||pick<0&&odd%4===2)sayRead=reading(calm?10.5:(pick===1?e:t)%loop);
 const span=steps.length*pace+4,sayTree=grow(pick===2&&!calm?e%span:span);
 app.caption=[sayMac,sayRead,sayTree][pick]||'';
 props.forEach((o,i)=>{o.scale.setScalar(mix(o.scale.x,i===hover&&pick!==i?1.08:1,Math.min(1,q*1.6)));const d=o.userData.dot;d.visible=pick<0;d.scale.setScalar(1+.35*Math.sin(t*3+i))});
-globe.rotation.y=t*.7;plant.rotation.z=Math.sin(t*.9)*(pick===2?.008:.02);cat.scale.set(1.25,.8+Math.sin(t*1.6)*.03,1);const d=new Date;mm.rotation.z=-d.getMinutes()/30*Math.PI;hh.rotation.z=-(d.getHours()%12+d.getMinutes()/60)/6*Math.PI;
+globe.rotation.y=t*.7;plant.rotation.z=Math.sin(t*.9)*(pick===2?.008:.02);pets.forEach(o=>{if(!calm&&t>o.next&&!(o===lily&&pick>=0))o.roam(t);o.move(t,q)});const d=new Date;mm.rotation.z=-d.getMinutes()/30*Math.PI;hh.rotation.z=-(d.getHours()%12+d.getMinutes()/60)/6*Math.PI;
 puff.forEach((m,i)=>{const u=(t*.4+i/2)%1;m.position.set(Math.sin(u*6)*.04,.25+u*.3,0);m.scale.setScalar(Math.sin(u*Math.PI))})}}];
 for(let i=0;i<6;i++){const f=group(tower),fit=group(f);f.position.y=i*H;f.userData.i=i;
 box(W+.3,.2,D+.3,'#eef0f1',0,0,0,f);box(W+.34,.09,D+.34,tone[i],0,-.02,0,f);
@@ -611,7 +645,7 @@ const roof=group(tower);box(W+.3,.2,D+.3,'#eef0f1',0,0,0,roof);for(const [x,z,w,
 box(1.6,.8,1.4,'#c9ccd0',-1.8,.5,-1.2,roof);for(let i=0;i<4;i++)add(new THREE.IcosahedronGeometry(.4,1),'#5aa765',.6+i*.65,.4,-1.7+(i%2)*.4,roof);person(1.4,.1,1.2,'#9d84f0',roof);
 
 // Everything is in place: join the still parts, then get every room ready so none of them stutters in
-for(const o of [truck,crane,jib,hook,rope,load,tower,roof])live(o);floors.forEach(({f,fit,man})=>{live(f);live(fit);live(man);[f,fit,man].forEach(bake)});[scene,truck,crane,jib,roof,...props].forEach(bake);
+for(const o of [truck,crane,jib,hook,rope,load,tower,roof])live(o);floors.forEach(({f,fit,man})=>{live(f);live(fit);live(man);[f,fit,man].forEach(bake)});[scene,truck,crane,jib,roof,...props,...pets.flatMap(o=>[o.g,o.body,o.head,o.eyes,o.tail,o.paws])].forEach(bake);
 // Camera and daylight, one entry for each stop
 const shots=[[.62,31,7.4,.2],...[.5,.86,.56,.9,.52,.84].map((a,i)=>i===5?[.24,10.4,i*H+1.15,.4]:[a,15,i*H+1.5,.2]),[.45,33,7.5,.16]];
 const day=[['#8fc9ea','#ffe3c4','#ffd9ad',2.5,1.6,0],['#74bdec','#e6f3f8','#fff1dc',2.8,1.7,0],['#5fb2ea','#dff1fa','#fffaf0',3,1.8,0],['#62b1e6','#e4f2f6','#fff6e2',3,1.8,0],['#7db4e0','#ffe9c9','#ffe3b0',2.8,1.6,0],['#8f9fd6','#ffc79a','#ffc080',2.6,1.4,.25],['#6d67ae','#ff9f76','#ff9a5e',2.1,1.15,.6],['#0c1436','#333c78','#8fa4ff',.75,.6,1]]
@@ -624,7 +658,7 @@ const resize=()=>{const w=innerWidth,h=canvas.clientHeight;small=w<=820&&h>w;if(
 // Middle of the space the cards leave free on a phone, so the room is never hidden behind them
 const free=n=>{const c=tales[n]?.getBoundingClientRect(),d=docks[n]?.getBoundingClientRect();if(!c)return .1;const a=c.bottom>vh*.3&&c.top<vh?Math.max(c.top,vh*.45):Math.min(vh,d.top);return .5-(64+a)/2/vh};
 
-let shade=0;const draw=(t,dt)=>{const soft=r=>calm?1:1-Math.exp(-dt*r);
+let shade=0,clock=0;const draw=(t,dt)=>{clock=t;const soft=r=>calm?1:1-Math.exp(-dt*r);
 const goal=where();s=calm?goal:mix(s,goal,1-Math.exp(-dt*6));if(Math.abs(s-goal)<.0004)s=goal;
 const i=Math.min(6,Math.floor(s)),u=ease(s-i),S=small?tallShots:wideShots,k=n=>mix(S[i][n],S[i+1][n],u),d=n=>mix(day[i][n],day[i+1][n],u);
 page(s);
@@ -655,9 +689,10 @@ const w=vw,h=vh,hero=small?1-clamp(s):0,fin=small?clamp(s-6):0;
 if(small){const q=free(clamp(Math.round(s),1,6));rise=calm?q:mix(rise,q,soft(5))}
 cam.setViewOffset(w,h,small?0:-w*.18,small?h*mix(mix(rise,-.24,hero),.16,fin):0,w,h);
 gl.shadowMap.needsUpdate=calm||(shade^=1)===1;gl.render(scene,cam);
+if(talk&&t>talk.until)talk=null;const who=near>.6?talk?.o||(st.pick<0&&hover<0?pets[hoverPet]:null):null;if(who){const m=app.tr(talk?talk.say:who.name);if(tip.textContent!==m)tip.textContent=m;who.g.getWorldPosition(tipAt);tipAt.y+=.42;tipAt.project(cam);const half=8+tip.offsetWidth/2;tip.style.opacity=1;tip.style.transform=`translate(${Math.min(w-half,Math.max(half,(tipAt.x+1)/2*w))}px,${Math.max(108,(1-tipAt.y)/2*h)}px) translate(-50%,-100%)`;return}
 const on=st.pick>=0,n=on?st.pick:hover,o=near>.6&&props[n],c=on?app.caption:o&&app.projects[n].n;tip.style.opacity=o&&c?1:0;
 if(o&&c){const m=Array.isArray(c)?app.tr(c[0],c[1]):app.tr(c);if(tip.textContent!==m)tip.textContent=m;o.getWorldPosition(tipAt);tipAt.y+=on?-.1:o.userData.h+.2;tipAt.project(cam);const half=8+tip.offsetWidth/2,X=on&&!small?w*.68:(tipAt.x+1)/2*w,top=small?docks[6].getBoundingClientRect().top:h;
-tip.style.transform=`translate(${Math.min(w-half,Math.max(half,X))}px,${on?small?top-12:Math.min(top-14,(1-tipAt.y)/2*h+54):Math.max(108,(1-tipAt.y)/2*h)}px) translate(-50%,-100%)`}};
+tip.style.transform=`translate(${Math.min(w-half,Math.max(half,X))}px,${on?small?top-12:h-24:Math.max(108,(1-tipAt.y)/2*h)}px) translate(-50%,-100%)`}};
 
 // If frames run slow, draw slightly fewer pixels. If that doesn't help, sharpness comes back
 let slow=0,seen=0,test=0,full=0;const tune=dt=>{if(test>2||calm)return;slow+=dt;if(++seen<90)return;const avg=slow/seen;slow=seen=0;if(!test){if(avg>.021){test=1;full=avg;gl.setPixelRatio(Math.max(1,gl.getPixelRatio()*.72))}}else if(test===1){if(avg>full*.88)gl.setPixelRatio(Math.min(devicePixelRatio,small?1.5:1.75));test=3}};
@@ -674,8 +709,12 @@ app.propAt=i=>{const v=props[i].getWorldPosition(new THREE.Vector3());v.y+=props
 const ray=new THREE.Raycaster(),pt=new THREE.Vector2();
 const hit=e=>{if(e.target.closest('a,button,input,textarea,label,.card,.reach'))return -1;pt.set(e.clientX/innerWidth*2-1,1-e.clientY/vh*2);ray.setFromCamera(pt,cam);const h=ray.intersectObject(tower,true).find(o=>{for(let p=o.object;p;p=p.parent)if(!p.visible)return false;return true});let o=h?.object;while(o&&o.userData.i===undefined)o=o.parent;return o?o.userData.i:-1};
 const over=e=>{if(Math.abs(s-6)>.45||e.target.closest?.('a,button,input,select,.card'))return -1;pt.set(e.clientX/innerWidth*2-1,1-e.clientY/vh*2);ray.setFromCamera(pt,cam);let o=ray.intersectObjects(props,true)[0]?.object;while(o&&o.userData.p===undefined)o=o.parent;return o?o.userData.p:-1};
-addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;hover=over(e);document.body.style.cursor=hover>=0?'pointer':'';if(calm)go()},{passive:true});
-addEventListener('click',e=>{const q=over(e);if(q>=0){app.show(q);return}if(st.pick>=0&&!e.target.closest?.('a,button,.card')){app.show(-1);return}const n=hit(e);if(n>=0&&n+1!==Math.round(s))scrollTo({top:spots[n+1],behavior:calm?'auto':'smooth'})});
+// Whichever is in front answers, a cat or a project
+const petAt=e=>{if(Math.abs(s-6)>.45||e.target.closest?.('a,button,input,textarea,.card'))return -1;pt.set(e.clientX/innerWidth*2-1,1-e.clientY/vh*2);ray.setFromCamera(pt,cam);let o=ray.intersectObjects([...props,...pets.map(q=>q.g)],true)[0]?.object;while(o&&o.userData.pet===undefined&&o.userData.p===undefined)o=o.parent;return o?.userData.pet??-1};
+app.petAt=i=>{const v=pets[i].g.getWorldPosition(new THREE.Vector3());v.y+=.2;v.project(cam);return [(v.x+1)/2*innerWidth,(1-v.y)/2*vh]};
+const greet=i=>{const o=pets[i],t=clock;talk={o,until:t+3.2,say:o.shy?'You found Luna! Our other intern is off to hide again.':'Lily, intern. Looking for a better place to nap.'};if(!calm)setTimeout(()=>o.roam(clock),o.shy?550:1100);go()};
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;hoverPet=petAt(e);hover=hoverPet>=0?-1:over(e);document.body.style.cursor=hover>=0||hoverPet>=0?'pointer':'';if(calm)go()},{passive:true});
+addEventListener('click',e=>{const c=petAt(e);if(c>=0){greet(c);return}const q=over(e);if(q>=0){app.show(q);return}if(st.pick>=0&&!e.target.closest?.('a,button,.card')){app.show(-1);return}const n=hit(e);if(n>=0&&n+1!==Math.round(s))scrollTo({top:spots[n+1],behavior:calm?'auto':'smooth'})});
 // Links to a floor land where that floor is in view, not at the top of its section
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const n=stops.findIndex(x=>'#'+x.id===a.getAttribute('href'));if(n<0)return;e.preventDefault();history.replaceState(null,'',a.getAttribute('href'));scrollTo({top:spots[n],behavior:calm?'auto':'smooth'})});
 resize();
