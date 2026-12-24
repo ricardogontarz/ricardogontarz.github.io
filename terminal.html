@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ricardo Gontarz: terminal</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314202b'/%3E%3Cpath d='M8 23h16v4H8z' fill='%23ff8a5c'/%3E%3Cpath d='M8 17h16v4H8z' fill='%23ffc93d'/%3E%3Cpath d='M8 11h16v4H8z' fill='%2345b9b9'/%3E%3Cpath d='M8 5h16v4H8z' fill='%239d84f0'/%3E%3C/svg%3E">
+<meta name="description" content="A terminal you can type in, with a portrait that looks back. Meet Ricardo Gontarz, software engineer.">
+<meta property="og:title" content="Ricardo Gontarz: terminal">
+<meta property="og:description" content="A terminal you can type in, with a portrait that looks back.">
+<meta property="og:image" content="https://ricardogontarz.github.io/preview.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0d161e;overflow:hidden}
+body{font:16px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#f4f7f9}
+main{height:100dvh;display:grid;grid:44px minmax(0,1fr)/minmax(0,46fr) minmax(0,54fr);background:#14202b}
+header{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:0 16px;background:#20303d;color:#b6c4cf;font-size:14px}
+header b{width:12px;height:12px;border-radius:50%}h1{font:inherit;margin:0 auto}
+header a{white-space:nowrap;color:#ffc93d;padding:11px 0}
+#me{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;padding:12px;border-right:1px solid #2c3f4e}
+#face{display:block;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:pan-y;border-radius:12px}
+#face canvas{display:block}
+#look{color:#ffc93d;margin:6px 0 0;text-align:center}#look small{display:block;color:#9fb0bd;font-size:14px}
+#term{display:flex;flex-direction:column;min-width:0;min-height:0}
+#out{flex:1;overflow:auto;padding:16px 20px;overflow-wrap:anywhere;overscroll-behavior:contain}
+#out>div{margin-bottom:14px;white-space:pre-wrap}#out a{color:#ffc93d}
+pre{font:inherit;line-height:1.25;margin:0;overflow-x:auto}
+.k,.p{color:#45d99a}.y{color:#ffc93d}
+#tries{display:flex;flex-wrap:wrap;gap:8px;padding:8px 20px;flex:none}
+#tries button{flex:none;font:inherit;font-size:15px;color:#f4f7f9;background:#263846;border:1px solid #3e5364;border-radius:8px;min-height:44px;min-width:44px;padding:0 14px;white-space:nowrap;cursor:pointer;transition:background .15s,transform .15s}
+#tries button:hover{background:#34495a}#tries button:active{transform:scale(.96)}
+form{display:flex;align-items:center;gap:10px;margin:0 20px max(10px,env(safe-area-inset-bottom));padding:0 14px;border:1px solid #3e5364;border-radius:8px;background:#0f1922}
+input{flex:1;min-width:0;height:48px;font:inherit;color:#fff;caret-color:#ffc93d;background:none;border:0;outline:0}
+input::placeholder{color:#9fb0bd}form:focus-within{border-color:#ffc93d}
+button:focus-visible,a:focus-visible,#out:focus-visible{outline:2px solid #ffc93d;outline-offset:2px}
+@media(max-width:820px) and (min-height:481px){main{grid:44px minmax(0,38fr) minmax(0,62fr)/minmax(0,1fr)}#me{border:0;border-bottom:1px solid #2c3f4e;padding:6px}#look{margin:2px 0 0;font-size:15px}#look small{display:inline;margin-left:8px}#tries{flex-wrap:nowrap;overflow-x:auto}}
+@media(max-width:360px){header b{display:none}}
+@media(max-height:480px){#tries{flex-wrap:nowrap;overflow-x:auto}#look small{display:none}}
+/* With a phone keyboard open there is no room for both */
+@media(max-width:820px) and (max-height:480px) and (orientation:portrait),(max-width:560px) and (max-height:480px){main{grid:44px minmax(0,1fr)/minmax(0,1fr)}#me{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header><b style="background:#ff5f57"></b><b style="background:#febc2e"></b><b style="background:#28c840"></b><h1>ricardo@building</h1><a href="./" id="home">3D building</a></header>
+<section id="me"><button id="face" type="button"><canvas></canvas></button><p id="look"></p></section>
+<section id="term">
+<div id="out" role="log" aria-live="polite" tabindex="0"></div>
+<div id="tries"></div>
+<form><label class="p" for="cmd">$</label><input id="cmd" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"></form>
+</section>
+</main>
+<script src="portrait.js"></script>
+<script>
+const $=i=>document.getElementById(i),out=$('out'),cmd=$('cmd'),mouse=matchMedia('(hover:hover)').matches,calm=matchMedia('(prefers-reduced-motion:reduce)')
+let lang='en',luna=0,tries=0,ask=null,past=[],at=0
+try{lang=localStorage.getItem('lang')||(/^pt/i.test(navigator.language)?'pt':'en')}catch{}
+const L=(en,pt)=>lang==='pt'?pt:en
+
+// ---- The portrait: every character is a small thing on a spring ----
+const cv=$('face').firstChild,x=cv.getContext('2d'),{w:C,h:R,pal,f:LOOKS}=FACES,N=C*R
+const tint=c=>{const o=c.charCodeAt(0);return pal[o-(o<92?35:36)]}
+const px=new Float32Array(N),py=new Float32Array(N),vx=new Float32Array(N),vy=new Float32Array(N),late=new Float32Array(N)
+let look=5,shown=new Array(N).fill(5),turn=3.9,goal=3.9,cw=6,ch=11,hand=null,idle=0,live=0,morph=0,old=0
+const names=()=>L(['University','Data entry','Engineer','Mid level','Degree','Today'],['Faculdade','Entrada de dados','Engenharia','Pleno','Formatura','Hoje'])
+const size=()=>{const box=$('me').getBoundingClientRect(),room=box.height-(innerWidth>820?90:44);if(box.width<50)return
+  const w=Math.min(box.width-24,room*C*.6/(R*1.12),640),k=Math.min(2,devicePixelRatio||1);cw=w/C;ch=cw/.6*1.12;cv.width=w*k;cv.height=ch*R*k;cv.style.width=w+'px';cv.style.height=ch*R+'px';x.setTransform(k,0,0,k,0,0);wake()}
+const paint=()=>{x.clearRect(0,0,C*cw,R*ch);x.font=`700 ${cw/.6}px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace`;x.textBaseline='top';const a=Math.max(0,Math.min(6,Math.round(turn)));let last=''
+  for(let i=0;i<N;i++){const [t,c]=LOOKS[shown[i]][a];if(t[i]===' ')continue;if(c[i]!==last){last=c[i];x.fillStyle=tint(last)}x.fillText(t[i],i%C*cw+px[i],(i/C|0)*ch+py[i])}}
+const step=now=>{const dt=Math.min(2,(now-old)/16.7||1);old=now;let busy=false
+  if(!hand&&!calm.matches&&now-idle>4000)goal=3+Math.sin(now/1900)*2.2
+  const d=goal-turn;if(Math.abs(d)>.01){turn+=d*Math.min(1,.14*dt);busy=true}
+  if(morph){for(let i=0;i<N;i++)if(shown[i]!==look&&now>=morph+late[i])shown[i]=look;if(now>morph+620)morph=0;busy=true}
+  const reach=cw*8;for(let i=0;i<N;i++){if(hand&&!calm.matches){const dx=i%C*cw+px[i]-hand.x,dy=(i/C|0)*ch+py[i]-hand.y,r=Math.hypot(dx,dy)||1;if(r<reach){const p=(1-r/reach)*cw*.42*dt;vx[i]+=dx/r*p;vy[i]+=dy/r*p}}
+    if(px[i]||py[i]||vx[i]||vy[i]){vx[i]=(vx[i]-px[i]*.06*dt)*.84;vy[i]=(vy[i]-py[i]*.06*dt)*.84;px[i]+=vx[i]*dt;py[i]+=vy[i]*dt;if(Math.abs(px[i])+Math.abs(py[i])+Math.abs(vx[i])+Math.abs(vy[i])<.04)px[i]=py[i]=vx[i]=vy[i]=0;else busy=true}}
+  paint();live=(busy||!calm.matches)&&!document.hidden?requestAnimationFrame(step):0}
+const wake=()=>{if(!live){old=performance.now();live=requestAnimationFrame(step)}}
+const wear=n=>{look=n;$('look').replaceChildren(names()[n]);const s=document.createElement('small');s.textContent=L('click me to change','clique em mim para mudar');$('look').append(s);$('face').setAttribute('aria-label',L('Portrait of Ricardo in characters: ','Retrato de Ricardo em caracteres: ')+names()[n]+L('. Press for the next look.','. Aperte para o próximo visual.'))
+  if(calm.matches)shown.fill(n);else{for(let i=0;i<N;i++){late[i]=Math.random()*600;vx[i]+=(Math.random()-.5)*cw*1.5;vy[i]+=(Math.random()-.5)*cw*1.5}morph=performance.now()}wake()}
+addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect();if(!b.width)return;idle=performance.now();goal=3+3*Math.max(-1,Math.min(1,(e.clientX-b.x-b.width/2)/(innerWidth*.35)))
+  const px=e.clientX-b.x,py=e.clientY-b.y;hand=px>-20&&py>-20&&px<b.width+20&&py<b.height+20?{x:px,y:py}:null;wake()})
+for(const t of ['pointerup','pointercancel','pointerleave'])document.addEventListener(t,e=>{if(e.pointerType!=='mouse'||t==='pointerleave')hand=null})
+$('face').onclick=()=>wear((look+1)%6)
+document.addEventListener('visibilitychange',wake);new ResizeObserver(size).observe($('me'))
+
+// ---- The terminal ----
+// Lines are plain text; a link is written as [words](address) and only ever comes from this file
+const say=(text,cls='')=>{const d=document.createElement('div');d.className=cls
+  for(const part of text.split(/(\[[^\]]+\]\([^)]+\))/)){const m=/^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);if(m){const a=document.createElement('a');a.href=m[2];a.textContent=m[1];d.append(a)}else d.append(part)}
+  out.append(d);return d}
+const art=(text,label)=>{const p=document.createElement('pre');p.textContent=text;p.setAttribute('role','img');p.setAttribute('aria-label',label);say('').append(p)}
+const CAT=String.raw`   ______________
+  /_____________/|
+     |_______|   |
+      /\_/\      *
+     ( o.o )
+      > ^ <  __
+     /     \/ /
+    (_______)/`
+const LILY=String.raw`        zzZ
+    /\_/\
+ .-( -.- )------.
+ |  (  u u  )   |
+ |   CARDBOARD  |
+ '--------------'`
+const IN='https://www.linkedin.com/in/ricardo-gontarz-b3192b225/',GH='https://github.com/ricardogontarz'
+const run={
+  help(){say(L(`whoami      who I am
+career      how I got here
+look 1      my looks, from 1 to 6
+luna        find my cat
+projects    where to see my work
+contact     talk to me
+building    walk through my 3D portfolio
+lang pt     português
+clear       empty the screen`,`whoami      quem eu sou
+career      como cheguei aqui
+look 1      meus visuais, de 1 a 6
+luna        ache a minha gata
+projects    onde ver o meu trabalho
+contact     fale comigo
+building    entre no meu portfólio em 3D
+lang en     English
+clear       limpar a tela`))},
+  whoami(){say(L(`Ricardo Gontarz, software engineer at SubBase, from Paraná, Brazil.
+I joined to do data entry. Now I'm an engineer there, and in 2026 I finished my Software Engineering degree at UTFPR.`,`Ricardo Gontarz, do Paraná. Trabalho com engenharia de software na SubBase.
+Entrei para fazer entrada de dados. Hoje faço parte da engenharia e, em 2026, terminei a faculdade de Engenharia de Software na UTFPR.`))},
+  career(){art(L(`*    2026  Merge degree into work: I graduate
+|\\
+| *        Thesis: an AI that reads receipts
+* |        Mid level
+* |        Software engineer
+* |        Data entry at SubBase
+|/
+*    2022  Start Software Engineering at UTFPR`,`*    2026  Merge da faculdade no trabalho
+|\\
+| *        TCC: uma IA que lê recibos
+* |        Pleno
+* |        Engenharia de software
+* |        Entrada de dados na SubBase
+|/
+*    2022  Começo a faculdade na UTFPR`),L('Career as a git log','Carreira como um git log'));say(L('Type look 1 to see me on day one.','Digite look 1 para me ver no primeiro dia.'),'y')},
+  look(v){const n=+v||0;if(v&&![1,2,3,4,5,6].includes(n)){say(L('I have six looks: look 1 to look 6.','Tenho seis visuais: look 1 até look 6.'));return}
+    wear(n?n-1:(look+1)%6);say([L('Day one at university. No beard, big backpack.','Primeiro dia de faculdade. Sem barba, mochila grande.'),L('Data entry. The beard is loading.','Entrada de dados. A barba está carregando.'),L('Engineer. Headphones on, glasses on.','Engenharia. De fone e de óculos.'),L('Mid level. Somebody bought a blazer.','Pleno. Alguém comprou um blazer.'),L('Degree done. The cap does not fit the hair.','Formatura. O capelo não coube no cabelo.'),L('Today.','Hoje.')][look])},
+  luna(){luna=1+Math.floor(Math.random()*6);tries=0;say(L('Luna is hiding on one of six floors. Which one? 1 to 6.','A Luna está escondida em um de seis andares. Qual? De 1 a 6.'),'y');ask=seek},
+  lily(){art(LILY,L('Lily asleep in a cardboard box','Lily dormindo em uma caixa de papelão'));say(L('Lily is busy.','A Lily está ocupada.'))},
+  projects(){say(L(`[My repositories](${GH}?tab=repositories) have the code. The top floor of [my building](./#floor-6) shows them working.`,`[Meus repositórios](${GH}?tab=repositories) têm o código. O último andar do [meu prédio](./#floor-6) mostra os projetos funcionando.`))},
+  contact(){say(L(`[LinkedIn](${IN}) is the fastest way. I'm also on [GitHub](${GH}).`,`O [LinkedIn](${IN}) é o jeito mais rápido. Também estou no [GitHub](${GH}).`))},
+  building(){say(L('Going up...','Subindo...'));setTimeout(()=>location.href='./',500)},
+  lang(v){if(v!=='pt'&&v!=='en')return void say('lang en, lang pt');lang=v;try{localStorage.setItem('lang',v)}catch{}words();say(L('English it is.','Pronto, em português.'))},
+  clear(){out.replaceChildren()},
+  sudo(){say(L('Nice try. Only Lily has admin rights.','Boa tentativa. Só a Lily é administradora.'))},
+}
+const seek=v=>{const n=+v
+  if(![1,2,3,4,5,6].includes(n)){say(L('There are floors 1 to 6. Which one?','Os andares vão de 1 a 6. Qual?'));ask=seek;return}
+  tries++
+  if(n===luna){art(CAT,L('Luna, a cat, under a graduation cap','Luna, uma gata, embaixo de um capelo'));say(tries===1?L('Found her on the first try! Type luna to play again.','Achou de primeira! Digite luna para jogar de novo.'):L(`Found her in ${tries} tries! Type luna to play again.`,`Achou em ${tries} tentativas! Digite luna para jogar de novo.`),'k');return}
+  say(n<luna?L(`Not on floor ${n}. You hear paws above you.`,`Não está no andar ${n}. Você ouve patinhas acima.`):L(`Not on floor ${n}. You hear paws below you.`,`Não está no andar ${n}. Você ouve patinhas abaixo.`));ask=seek}
+const also=new Map(Object.entries({ls:'help','?':'help',ajuda:'help','git log':'career','git log career':'career','git log --graph career':'career','find luna':'luna',cat:'luna',contato:'contact','open building':'building',cls:'clear'}))
+const enter=raw=>{const line=raw.trim();if(!line)return
+  const from=say(''),p=document.createElement('span');p.className='p';p.textContent='$ ';from.append(p,line);past.push(line);at=past.length
+  let low=line.toLowerCase();low=also.get(low)??low;const [name,...rest]=low.split(/\s+/)
+  // A command always wins over an open question, so nobody gets stuck in the game
+  if(Object.hasOwn(run,name)){ask=null;run[name](rest.join(' '))}
+  else if(ask){const f=ask;ask=null;f(low)}
+  else{const near=Object.keys(run).find(k=>k!=='sudo'&&low.length>2&&k.startsWith(low.slice(0,3)));say('').append(L('No command called ','Não existe o comando ')+line.slice(0,40)+'. '+(near?L(`Did you mean ${near}?`,`Você quis dizer ${near}?`):L('Type help to see them all.','Digite help para ver todos.')))}
+  chips();out.scrollTop=from.isConnected?Math.max(0,from.offsetTop-out.offsetTop-12):0}
+const chips=()=>$('tries').replaceChildren(...(ask===seek?['1','2','3','4','5','6']:['help','career','look','luna','projects','contact','building']).map(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>{enter(c);if(mouse)cmd.focus()};return b}))
+const words=()=>{document.documentElement.lang=lang==='pt'?'pt-BR':'en';cmd.placeholder=L('Type a command','Digite um comando');cmd.setAttribute('aria-label',L('Command','Comando'));out.setAttribute('aria-label',L('Terminal output','Saída do terminal'));$('home').textContent=L('3D building','Prédio em 3D');chips();const n=look;$('look').firstChild?wear(n):0}
+
+document.querySelector('form').onsubmit=e=>{e.preventDefault();const v=cmd.value;cmd.value='';enter(v)}
+cmd.onkeydown=e=>{
+  if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();at=Math.max(0,Math.min(past.length,at+(e.key==='ArrowUp'?-1:1)));cmd.value=past[at]??''}
+  else if(e.key==='Tab'&&!e.shiftKey&&cmd.value){const hit=Object.keys(run).filter(k=>k.startsWith(cmd.value.toLowerCase()));if(hit.length===1){e.preventDefault();cmd.value=hit[0]}}}
+out.onclick=e=>{if(mouse&&!e.target.closest('a')&&!String(getSelection()))cmd.focus()}
+words();wear(5);run.whoami();say(L('Type a command below, or press a button.','Digite um comando abaixo ou aperte um botão.'),'y')
+if(mouse)cmd.focus()
+</script>
+</body>
+</html>
