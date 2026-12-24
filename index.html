@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Ricardo Gontarz</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314202b'/%3E%3Cpath d='M8 23h16v4H8z' fill='%23ff8a5c'/%3E%3Cpath d='M8 17h16v4H8z' fill='%23ffc93d'/%3E%3Cpath d='M8 11h16v4H8z' fill='%2345b9b9'/%3E%3Cpath d='M8 5h16v4H8z' fill='%239d84f0'/%3E%3C/svg%3E">
 <meta name="description" content="Ricardo Gontarz is a software engineer who graduated from UTFPR in 2026 and builds software for construction companies.">
 <meta property="og:title" content="Ricardo Gontarz, software engineer">
 <meta property="og:description" content="A 3D building that tells my story, one floor at a time. Every floor has something to play with.">
@@ -74,7 +75,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--hot);cursor
 .pick button,.seg button{background:#fff;color:var(--ink);padding:0 10px;font-size:15px;box-shadow:inset 0 0 0 1.5px #c3ccd3}
 .pick button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
 .pj{cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px;margin-top:10px;padding:4px 14px 12px;border-radius:14px;background:#eef2f5;border:2px solid transparent;transition:border-color .2s}.pj.on{border-color:var(--hot)}
-.pj h3{font:700 18px Figtree,system-ui,sans-serif;margin:0}.pj p{grid-column:1/-1;font-size:16px;line-height:1.4;margin:0}.pj a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.pj h3{font:700 18px Figtree,system-ui,sans-serif;margin:0}.pj p{grid-column:1/-1;font-size:16px;line-height:1.4;margin:0}.pj .see{padding:0;background:none;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px;min-height:44px}.pj a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 #tip{position:fixed;left:0;top:0;z-index:3;background:var(--ink);color:#fff;font-weight:600;font-size:15px;padding:5px 11px;border-radius:7px;pointer-events:none;opacity:0;transition:opacity .15s;width:max-content;max-width:min(420px,calc(100vw - 24px));text-align:center}
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .nums b{display:block;font:900 clamp(36px,3.3vw,46px)/1 "Big Shoulders Display",Impact,sans-serif;color:var(--hot)}
@@ -214,7 +215,7 @@ textarea{display:block;width:100%;resize:vertical;min-height:104px;border:1.5px 
 <span class="when">Projects</span>
 <h2>Welcome to my office</h2>
 <p>The laptop, the receipt scanner and the plant are projects I made. Choose one to see it working.</p>
-</div><div class="stage"><div id="projects"><div class="pj"><h3>Shoreline</h3><a href="https://github.com/ricardogontarz/shoreline-releases/releases/latest">Download it</a><p>A Mac app that turns the edges of the trackpad into controls and shows what is happening in an island at the top of the screen.</p></div><div class="pj"><h3>Receipt reader</h3><a href="https://github.com/ricardogontarz/TCC">See the code</a><p>An AI tool that reads scanned receipts and improves with each one a person checks.</p></div><div class="pj"><h3>Balanced tree</h3><a href="https://github.com/ricardogontarz/ArvoreAVL-em-C">See the code</a><p>A search tree that rearranges itself to stay quick to search.</p></div><button id="back">All projects</button></div>
+</div><div class="stage"><div id="projects"><div class="pj"><h3>Shoreline</h3><a href="https://github.com/ricardogontarz/shoreline-releases/releases/latest">Download it</a><p>A Mac app that turns the edges of the trackpad into controls and shows what is happening in an island at the top of the screen.</p></div><div class="pj"><h3>Receipt reader</h3><a href="https://github.com/ricardogontarz/TCC">See the code</a><p>An AI tool that reads scanned receipts and improves with each one a person checks.</p></div><div class="pj"><h3>Balanced tree</h3><button class="see">See it work</button><p>A search tree that rearranges itself to stay quick to search.</p></div><button id="back">All projects</button></div>
 </div></article></section>
 
 <section class="end stop" id="contact"><div class="reach">
@@ -230,6 +231,7 @@ textarea{display:block;width:100%;resize:vertical;min-height:104px;border:1.5px 
 </main>
 
 <script>const PT={
+"See it work": "Ver funcionando",
 "Tell me about it. I'd like to hear what you're building.": "Me conta. Quero saber o que você está construindo.",
 "A job": "Uma vaga",
 "A project": "Um projeto",
@@ -428,7 +430,7 @@ msg.select();let ok=document.execCommand('copy');const done=()=>put('sent',ok?'C
 open('https://www.linkedin.com/in/ricardo-gontarz-b3192b225/','_blank','noopener')});
 const cards=[...document.querySelectorAll('.pj')];
 f.pick=-1;app.show=i=>{f.pick=i;cards.forEach((x,n)=>x.classList.toggle('on',n===i));$('projects').classList.toggle('has',i>=0);app.redraw()};
-cards.forEach((x,i)=>{x.addEventListener('focusin',()=>app.show(i));x.addEventListener('click',e=>app.show(!e.target.closest('a')&&f.pick===i?-1:i))});
+cards.forEach((x,i)=>{x.addEventListener('focusin',()=>app.show(i));x.addEventListener('click',e=>app.show(!e.target.closest('a,.see')&&f.pick===i?-1:i))});
 $('back').addEventListener('click',()=>app.show(-1));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&f.pick>=0)app.show(-1)});
 app.onLang=()=>about(topic);speak(app.lang());
