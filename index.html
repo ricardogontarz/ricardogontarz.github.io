@@ -567,7 +567,7 @@ const cyl=(r,h,c,x,y,z,p,n=20)=>add(new THREE.CylinderGeometry(r,r,h,n),c,x,y,z,
 const group=p=>{const g=new THREE.Group();p.add(g);return g};
 const person=(x,y,z,c,p)=>{const g=group(p);g.position.set(x,y,z);add(new THREE.CapsuleGeometry(.13,.3,4,10),c,0,.3,0,g);add(new THREE.SphereGeometry(.12,14,10),'#c98f6b',0,.68,0,g);add(new THREE.SphereGeometry(.145,14,8,0,6.3,0,1.6),'#ffd23f',0,.7,0,g);return g};
 // Ricardo: dark swept-back hair, red beard, and clothes for each part of the story
-const me=(x,y,z,shirt,p,{wear='',size=1}={})=>{const g=group(p),skin='#e3b08f',hair='#2b1d17',beard='#7c3318',lash='#231712';g.position.set(x,y,z);g.scale.setScalar(size);
+const me=(x,y,z,shirt,p,{wear='',size=1,grown=1,glasses=false}={})=>{const g=group(p),skin='#e3b08f',hair='#2b1d17',beard=grown<.4?'#b8795c':grown<.7?'#93492a':'#7c3318',lash='#231712';g.position.set(x,y,z);g.scale.setScalar(size);
 const ball=(k,x,y,z,a,b,c,o=g)=>{const m=add(new THREE.SphereGeometry(1,18,14),k,x,y,z,o);m.scale.set(a,b,c);return m},limb=(k,x,y,z,r,l,tilt=0)=>{const m=add(new THREE.CapsuleGeometry(r,l,4,10),k,x,y,z,g);m.rotation.z=tilt;return m};
 const gown=wear==='gown',bar=(k,w,h,d,x,y,z,tilt=0)=>{const m=box(w,h,d,k,x,y,z,g);m.rotation.z=tilt;return m};
 for(const q of [-1,1]){if(!gown)limb(wear==='jacket'?'#c2a878':'#2f3b4c',q*.06,.16,0,.05,.18);ball(gown?'#14181c':'#f4f1ea',q*.06,.035,.025,.05,.035,.08)}
@@ -584,11 +584,16 @@ if(wear==='jacket'){bar('#fff',.075,.25,.02,0,.49,.096);for(const q of [-1,1])ba
 if(wear==='sweater'){const n=add(new THREE.TorusGeometry(.062,.018,8,18),'#225c56',0,.62,0,g);n.rotation.x=Math.PI/2;for(const [k,y,w] of [['#fff7e6',.5,.032],['#ffc93d',.463,.014]])cyl(.128,w,k,0,y,0,g,24).scale.set(1.08,1,.8)}
 cyl(.05,.08,skin,0,.645,0,g,12);const h=group(g);h.position.set(0,.8,0);
 ball(skin,0,0,0,.128,.15,.132,h);for(const q of [-1,1])ball(skin,q*.128,-.005,-.012,.022,.036,.026,h);
-ball(beard,0,-.085,.032,.112,.092,.112,h);ball(beard,0,-.145,.062,.07,.06,.07,h);for(const q of [-1,1]){ball(beard,q*.108,-.04,.015,.022,.07,.045,h);const m=ball(beard,q*.03,-.046,.137,.036,.013,.018,h);m.rotation.z=-q*.12}add(new THREE.TorusGeometry(.03,.007,6,12,Math.PI),'#d98a7a',0,-.056,.139,h,false).rotation.z=Math.PI;
+// The beard grows with the story: 0 is clean-shaven, .3 is stubble, 1 is today
+const G=(a,b)=>mix(a,b,clamp((grown-.3)/.7));if(grown){ball(beard,0,G(-.05,-.085),G(.006,.032),G(.122,.112),G(.104,.092),G(.13,.112),h);if(grown>.4)ball(beard,0,G(-.1,-.145),G(.04,.062),.07,.06,.07,h);
+for(const q of [-1,1]){if(grown>.4)ball(beard,q*.108,-.04,.015,.022,.07,.045,h);const m=ball(beard,q*.03,-.046,G(.122,.137),G(.032,.036),G(.009,.013),G(.012,.018),h);m.rotation.z=-q*.12}}
+add(new THREE.TorusGeometry(.03,.007,6,12,Math.PI),grown?'#d98a7a':'#b5604f',0,grown?-.056:-.06,grown?G(.131,.139):.115,h,false).rotation.z=Math.PI;
 ball(skin,0,-.008,.138,.017,.034,.026,h);for(const q of [-1,1]){ball('#fff',q*.048,.024,.118,.021,.014,.012,h);ball(lash,q*.048,.024,.128,.01,.012,.007,h);const b=box(.056,.014,.02,lash,q*.05,.061,.124,h,false);b.rotation.set(0,q*.3,-q*.05)}
 // Hair: shaved close at the sides, long on top and pushed back from a parting
 ball(hair,0,.05,-.035,.136,.125,.125,h);for(const [x,y,z,a,b,c,t] of [[.035,.125,.035,.108,.062,.1,-.16],[-.06,.118,.04,.066,.05,.092,.42],[0,.13,-.05,.118,.06,.09,0],[.112,.075,.02,.026,.06,.07,-.12],[-.112,.075,.015,.024,.056,.07,.12],[0,.05,-.105,.108,.11,.06,0]])ball(hair,x,y,z,a,b,c,h).rotation.z=t;
 const lock=add(new THREE.TorusGeometry(.045,.006,6,12,2.1),hair,-.018,.075,.128,h,false);lock.rotation.z=.4;
+// Glasses for resting his eyes; they can slide up into the hair
+if(glasses){const o=g.userData.glasses=live(group(h)),k='#161a1f';for(const q of [-1,1]){const m=add(new THREE.TorusGeometry(.037,.0055,8,22),k,q*.05,.022,.138,o,false);m.rotation.y=q*.22;m.scale.set(1.08,.92,1);const t=box(.006,.008,.14,k,q*.118,.03,.062,o,false);t.rotation.y=q*-.36}box(.026,.007,.007,k,0,.028,.146,o,false);bake(o)}
 if(gown){const c=group(h);c.position.set(0,.135,-.02);c.rotation.x=-.1;add(new THREE.CylinderGeometry(.128,.142,.085,20),'#14181c',0,0,0,c);const t=box(.36,.018,.36,'#14181c',0,.05,0,c);t.rotation.y=Math.PI/4;ball('#ffc93d',0,.063,0,.014,.01,.014,c);const l=box(.19,.007,.01,'#ffc93d',.09,.064,.045,c);l.rotation.y=-.46;cyl(.006,.1,'#ffc93d',.18,.014,.09,c,6);cyl(.014,.045,'#ffc93d',.18,-.05,.09,c,8)}
 if(wear==='hoodie'){const b=add(new THREE.TorusGeometry(.152,.013,8,24,Math.PI),'#14202b',0,.03,-.01,h);b.scale.y=1.22;for(const q of [-1,1]){const m=cyl(.046,.035,'#14202b',q*.148,.0,-.01,h,16);m.rotation.z=Math.PI/2;const o=cyl(.03,.012,'#ff5a1f',q*.168,0,-.01,h,16);o.rotation.z=Math.PI/2}}
 return g};
@@ -794,7 +799,7 @@ box(W+.3,.2,D+.3,'#eef0f1',0,0,0,f);box(W+.34,.09,D+.34,tone[i],0,-.02,0,f);
 for(const x of [-W/2+.12,0,W/2-.12])for(const z of [-D/2+.12,D/2-.12])if(x||z<0)box(.17,H-.2,.17,'#7b8792',x,H/2,z,f);
 fit.position.y=.1;box(W-.2,.02,D-.2,'#e9d9c2',0,.01,0,fit,false);box(W-.2,H-.24,.08,tone[i],0,H/2-.1,-D/2+.1,fit);box(.08,H-.24,D-.2,tone[i],-W/2+.1,H/2-.1,0,fit);
 if(i<5)box(1.3,.9,.05,'#fff7e6',1.6,1.2,-D/2+.17,fit,false);box(W-.3,H-.24,.04,glass,0,H/2-.1,D/2-.05,fit,false);box(.04,H-.24,D-.3,glass,W/2-.05,H/2-.1,0,fit,false);
-const room=group(fit);rooms[i](room);const man=me([2.3,-.2,2.3,-.2,.8,1.6][i],.02,[1.9,1.9,1.9,1.9,1.2,.12][i],['#2f6fed','#e8f0fb','#ffc93d','#2f4468','#1b2024','#2c7a72'][i],fit,{wear:['student','badge','hoodie','jacket','gown','sweater'][i],size:i===5?1.3:1.12});floors.push({f,fit,man})}
+const room=group(fit);rooms[i](room);const man=me([2.3,-.2,2.3,-.2,.8,1.6][i],.02,[1.9,1.9,1.9,1.9,1.2,.12][i],['#2f6fed','#e8f0fb','#ffc93d','#2f4468','#1b2024','#2c7a72'][i],fit,{wear:['student','badge','hoodie','jacket','gown','sweater'][i],grown:[0,.3,.55,.8,1,1][i],glasses:i===2||i===5,size:i===5?1.3:1.12});floors.push({f,fit,man})}
 const roof=group(tower);box(W+.3,.2,D+.3,'#eef0f1',0,0,0,roof);for(const [x,z,w,d] of [[0,D/2,W+.3,.12],[0,-D/2,W+.3,.12],[W/2,0,.12,D],[-W/2,0,.12,D]])box(w,.35,d,'#ff5a1f',x,.25,z,roof);
 box(1.6,.8,1.4,'#c9ccd0',-1.8,.5,-1.2,roof);for(let i=0;i<4;i++)add(new THREE.IcosahedronGeometry(.4,1),'#5aa765',.6+i*.65,.4,-1.7+(i%2)*.4,roof);person(1.4,.1,1.2,'#9d84f0',roof);
 
@@ -837,7 +842,7 @@ scene.userData.win.opacity=night;
 const act=clamp(1-Math.abs(s-clamp(Math.round(s),1,6))*1.7)*(s>.4&&s<6.6?1:0),cur=clamp(Math.round(s),1,6)-1;
 floors.forEach(({f,fit,man},n)=>{const drop=calm?1:out(clamp((t-.15-n*.13)/.9)),b=calm?+(s>n+.4):ease(clamp((s-n-.3)/.6));
 f.position.y=n*H+(1-drop)*14+(n>cur?act*(small?4.4:1.5):0);f.visible=drop>0;fit.visible=b>.01;fit.scale.set(1,Math.max(.01,b),1);
-man.position.y=.02+(calm?0:Math.abs(Math.sin(t*2.4+n))*.05);man.rotation.y=.7+Math.sin(t*.8+n)*.5;if(n===5){man.scale.setScalar(mix(man.scale.x,st.pick>=0?.001:1.3,soft(12)));man.visible=man.scale.x>.02}if(fit.visible&&Math.abs(n+1-s)<1.6)moves[n](calm?1.7:t,calm?1:soft(9))});
+man.position.y=.02+(calm?0:Math.abs(Math.sin(t*2.4+n))*.05);man.rotation.y=.7+Math.sin(t*.8+n)*.5;if(n===5){man.scale.setScalar(mix(man.scale.x,st.pick>=0?.001:1.3,soft(12)));man.visible=man.scale.x>.02;const o=man.userData.glasses,up=!calm&&t%22>12?1:0,k=soft(5);o.position.set(0,mix(o.position.y,up*.098,k),mix(o.position.z,up*.042,k));o.rotation.x=mix(o.rotation.x,up*-.42,k)}if(fit.visible&&Math.abs(n+1-s)<1.6)moves[n](calm?1.7:t,calm?1:soft(9))});
 const rd=calm?1:out(clamp((t-1)/.9));roof.position.y=6*H+(1-rd)*14+act*(cur<5?small?4.4:1.5:4.6);roof.visible=rd>0;
 lamp.position.set(1.2,cur*H+1.95,1.4);lamp.intensity=act*mix(5,16,night);
 tone.forEach((c,n)=>{mat(c).emissive.set(c);mat(c).emissiveIntensity=night*.7});mat('#e9d9c2').emissive.set('#ffc777');mat('#e9d9c2').emissiveIntensity=night*.55;mat('#fff7e6').emissive.set('#ffdf9a');mat('#fff7e6').emissiveIntensity=night;
