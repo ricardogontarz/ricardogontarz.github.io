@@ -186,6 +186,25 @@ html:has(dialog[open]){overflow:hidden}
 #short ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:16px;line-height:1.4}#short li b{display:block}
 #short li a{font-weight:700}#short .btns{margin-top:24px}#short .btns .lite{background:#eef2f5}
 @media(max-width:620px){#short{padding:18px}#short h2{font-size:30px;align-self:center}#short>p{margin-top:4px}#short .cols{grid-template-columns:minmax(0,1fr);gap:16px}#short>p{font-size:16px}#short ul{font-size:15px;gap:8px}#short .btns{margin-top:18px;gap:8px}#short .btns .btn{flex:1;padding:0 10px}}
+/* Sliding selectors: .at rests on the chosen option, .to follows the pointer */
+.slide{position:relative}#lift.slide{position:fixed}
+.slide>a,.slide>button,.slide>#lang{z-index:1}.slide>a,.slide>button{position:relative;transition:color .22s,transform .15s}
+.slide>.at,.slide>.to{position:absolute;left:0;top:0;z-index:0;opacity:0;pointer-events:none;border-radius:var(--r,10px)}
+.slide>.go{transition:transform .42s cubic-bezier(.3,1.3,.45,1),width .32s cubic-bezier(.3,1,.4,1),height .32s cubic-bezier(.3,1,.4,1),opacity .2s}
+.slide>.at{background:var(--ink)}.slide>.to{background:#ffe0d2}
+.top nav{--r:99px}.top nav>.at{background:#eaeef1}.top nav a:hover{background:none}
+#lang>.at{border-radius:0;background:linear-gradient(var(--orange),var(--orange)) 50% calc(100% - 7px)/22px 3px no-repeat}#lang>.to{border-radius:99px}#lang button[aria-pressed=true]{text-decoration:none}#lang button:hover{transform:none}
+#lift a[aria-current]{background:none}
+.pick.slide{gap:4px;padding:4px;background:#fff;border-radius:13px;box-shadow:inset 0 0 0 1.5px #c3ccd3}.pick.slide>button,.pick.slide>button[aria-pressed=true]{background:none;box-shadow:none}.pick.slide>button:hover{transform:none}.pick.slide>button:active{transform:scale(.95)}.pick.slide{--r:9px}
+.reach .pick.slide{background:#f0f3f5}
+#projects.slide{--r:14px}#projects>.pj{transition:background .22s}#projects>.pj.on{border-color:transparent}#projects>.at,#projects>.to{z-index:1;background:none;box-shadow:inset 0 0 0 2px var(--hot)}#projects>.to{box-shadow:inset 0 0 0 2px #b9c4cc}
+/* Main buttons: the colour slides in, and they give a little when pressed */
+.btn,button.dark{position:relative;overflow:hidden;isolation:isolate;transition:transform .2s cubic-bezier(.3,1.4,.5,1),color .25s,box-shadow .25s}
+.btn::before,button.dark::before{content:"";position:absolute;inset:-1px;z-index:-1;background:var(--hot);transform:translateX(-102%);transition:transform .38s cubic-bezier(.3,.9,.3,1)}.btn.lite::before{background:#ffd3c0}
+@media(hover:hover){.btn:hover::before,button.dark:hover::before{transform:none}.btn:hover,button.dark:hover{box-shadow:0 8px 20px #0b1a2a2e}}
+.btn:focus-visible::before,button.dark:focus-visible::before{transform:none}
+.btn:active,button:active{transform:scale(.96)}
+@media(max-width:820px),(max-height:500px){#projects.has>.at,#projects>.to{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -530,6 +549,14 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&f.pick>=0)app.show(-1)});
 const short=$('short');$('quick').addEventListener('click',()=>short.showModal());if(location.hash==='#short')short.showModal();
 short.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a?.dataset.pick)app.want=+a.dataset.pick;if(a||e.target===short||e.target.closest('[data-close]'))short.close()});
 app.onLang=()=>about(topic);speak(app.lang());
+// Sliding selectors. The two markers go last, so the options keep their positions in the list
+const slide=(box,list,chosen)=>{box.classList.add('slide');const [at,to]=['at','to'].map(c=>{const m=document.createElement('i');m.className=c;m.setAttribute('aria-hidden','true');box.append(m);return m});
+const put=(m,e)=>{if(!e||!e.offsetWidth){m.style.opacity=0;m.classList.remove('go');return}const seen=m.style.opacity==='1';m.classList.toggle('go',seen);m.style.width=e.offsetWidth+'px';m.style.height=e.offsetHeight+'px';m.style.transform=`translate(${e.offsetLeft}px,${e.offsetTop}px)`;if(!seen){m.offsetWidth;m.classList.add('go')}m.style.opacity=1};
+const items=[...box.querySelectorAll(list)];let over=null;const rest=()=>{const e=items.find(chosen);put(at,e);put(to,over===e?null:over)};
+box.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const i=items.find(x=>x.contains(e.target));if(i&&i!==over){over=i;rest()}});box.addEventListener('pointerleave',()=>{over=null;rest()});
+const mark=new MutationObserver(rest),size=new ResizeObserver(rest);items.forEach(x=>{mark.observe(x,{attributes:true,attributeFilter:['aria-pressed','aria-current','class']});size.observe(x)});rest()};
+const pressed=x=>x.getAttribute('aria-pressed')==='true',current=x=>x.hasAttribute('aria-current');
+slide(document.querySelector('.top nav'),':scope>a',current);slide($('lang'),':scope>button',pressed);slide(document.getElementById('lift'),':scope>a',current);slide($('thesis'),':scope>button',pressed);slide($('topic'),':scope>button',pressed);slide($('projects'),':scope>.pj',x=>x.classList.contains('on'));
 }
 </script>
 <script src="three.min.js"></script>
@@ -546,7 +573,7 @@ const measure=()=>{const h=innerHeight,m=document.documentElement.scrollHeight-h
 if(!flow.matches){const y=clamp(q.offsetTop+q.offsetHeight*.42-h/2,0,m);marks.push([y,n]);spots.push(y);return}
 const c=q.querySelector('.tale').getBoundingClientRect(),top=c.top+scrollY,end=c.bottom+scrollY,a=top-h*.6,z=Math.max(a+1,q.offsetTop+q.offsetHeight-h);marks.push([a,n],[z,n]);spots.push(n===6?end+h*.1:end-h+20)})};
 const where=()=>{const y=scrollY;let i=0;while(i<marks.length-2&&y>marks[i+1][0])i++;const [a,p]=marks[i],[c,q]=marks[i+1]||marks[i];return p+(q-p)*clamp((y-a)/Math.max(1,c-a))};
-let shown=-1;const page=s=>{if(s===shown)return;shown=s;bar.style.transform=`scaleX(${s/7})`;const n=Math.round(s);document.getElementById('lift').classList.toggle('off',n<1||n>6);stops.forEach((q,i)=>q.classList.toggle('here',i===n));lift.forEach((a,i)=>i+1===n?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+let shown=-1,stop=-1;const tabs=[...document.querySelectorAll('.top nav>a')],page=s=>{if(s===shown)return;shown=s;bar.style.transform=`scaleX(${s/7})`;const n=Math.round(s);if(n===stop)return;stop=n;document.getElementById('lift').classList.toggle('off',n<1||n>6);stops.forEach((q,i)=>q.classList.toggle('here',i===n));tabs.forEach((a,i)=>i===(n<1?-1:n<6?0:n-5)?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));lift.forEach((a,i)=>i+1===n?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
 
 let gl=null;
 try{gl=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){canvas.remove()}
