@@ -80,7 +80,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--hot);cursor
 .pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .pick button,.seg button{background:#fff;color:var(--ink);padding:0 10px;font-size:15px;box-shadow:inset 0 0 0 1.5px #c3ccd3}
 .pick button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
-.links{display:flex;flex-wrap:wrap;gap:0 22px}.links a{display:inline-flex;min-height:44px;align-items:center;font-weight:700}.nogl #dip{display:none}
+.links{display:flex;flex-wrap:wrap;gap:0 22px}.links a{display:inline-flex;min-height:44px;align-items:center;font-weight:700}.nogl #dip,.nogl #cv{display:none}
 .pj{cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px;margin-top:10px;padding:4px 14px 12px;border-radius:14px;background:#eef2f5;border:2px solid transparent;transition:border-color .2s}.pj.on{border-color:var(--hot)}
 .pj h3{font:700 18px Figtree,system-ui,sans-serif;margin:0}.pj p{grid-column:1/-1;font-size:16px;line-height:1.4;margin:0}.pj .see{padding:0;background:none;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px;min-height:44px}.pj a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 #tip{position:fixed;left:0;top:0;z-index:3;background:var(--ink);color:#fff;font-weight:600;font-size:15px;padding:5px 11px;border-radius:7px;pointer-events:none;opacity:0;transition:opacity .15s;width:max-content;max-width:min(420px,calc(100vw - 24px));text-align:center}
@@ -252,7 +252,7 @@ html:has(dialog[open]){overflow:hidden}
 <label for="msg">Your message</label><textarea id="msg" rows="4"></textarea>
 <button class="dark" id="send">Copy and open LinkedIn</button>
 <p class="note" id="sent" aria-live="polite"></p>
-<div class="plain"><a href="https://www.linkedin.com/in/ricardo-gontarz-b3192b225/">LinkedIn</a><a href="https://github.com/ricardogontarz">GitHub</a></div>
+<div class="plain"><a href="https://www.linkedin.com/in/ricardo-gontarz-b3192b225/">LinkedIn</a><a href="https://github.com/ricardogontarz">GitHub</a><a href="#floor-6" id="cv">Résumé</a></div>
 </div></section>
 </main>
 <div id="seek" class="off"><button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#7b767d" d="M4 3l5 3.4a9 9 0 0 1 6 0L20 3l.6 8.6a8.6 8.6 0 1 1-17.2 0z"/><circle cx="8.7" cy="12.5" r="1.7" fill="#6fb1ee"/><circle cx="15.3" cy="12.5" r="1.7" fill="#6fb1ee"/><path fill="#fff" d="M10.8 16h2.4L12 17.4z"/></svg><span id="count">Find Luna</span></button><p id="hint" role="status"></p></div>
@@ -264,6 +264,20 @@ html:has(dialog[open]){overflow:hidden}
 <div class="btns"><a class="btn dark" href="#contact">Write to me</a><a class="btn lite" href="https://www.linkedin.com/in/ricardo-gontarz-b3192b225/">LinkedIn</a><a class="btn lite" href="https://github.com/ricardogontarz">GitHub</a></div></dialog>
 
 <script>const PT={
+"Résumé": "Currículo",
+"My résumé": "Meu currículo",
+"Paraná, Brazil": "Paraná, Brasil",
+"Experience": "Experiência",
+"Education": "Formação",
+"I plan changes, test them, review them and release them.": "Planejo, testo, reviso e lanço mudanças.",
+"I work on the screen, the server and the database.": "Trabalho na tela, no servidor e no banco de dados.",
+"I learned the business by typing it.": "Aprendi o negócio digitando.",
+"a Mac app for the trackpad": "um app de trackpad para Mac",
+"my thesis, an AI tool": "meu TCC, com IA",
+"a search tree that stays quick": "uma busca sempre rápida",
+"2022 to 2026. See my diploma": "2022 a 2026. Ver meu diploma",
+"My story on one page": "Minha história em uma página",
+"Choose a project or my degree to see it": "Escolha um projeto ou o diploma para ver",
 " Luna the cat is hiding on all of them.": " A gata Luna está escondida em todos eles.",
 "Luna the cat is hiding on all of them.": "A gata Luna está escondida em todos eles.",
 "30-second version": "Versão de 30 segundos",
@@ -509,7 +523,7 @@ open('https://www.linkedin.com/in/ricardo-gontarz-b3192b225/','_blank','noopener
 const cards=[...document.querySelectorAll('.pj')];
 f.pick=-1;app.show=i=>{f.pick=i;cards.forEach((x,n)=>x.classList.toggle('on',n===i));$('projects').classList.toggle('has',i>=0);app.redraw()};
 cards.forEach((x,i)=>{x.addEventListener('focusin',()=>app.show(i));x.addEventListener('click',e=>app.show(!e.target.closest('a,.see')&&f.pick===i?-1:i))});
-$('dip').addEventListener('click',()=>{app.want=3});
+$('dip').addEventListener('click',()=>{app.want=3});$('cv').addEventListener('click',()=>{app.want=4});
 $('back').addEventListener('click',()=>app.show(-1));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&f.pick>=0)app.show(-1)});
 // The short version, also reachable as a link: /#short
@@ -632,7 +646,7 @@ moves[4]=(t,q)=>{cur=mix(cur,st.score,Math.min(1,q*.7));const k=Math.round(cur);
 // 6. The office. Objects are added in the same order as app.projects
 r=>{const wood='#c9975c',ink='#14202b',Y=.8,books=['#f2788f','#5f92f7','#ffc93d','#45b9b9','#ff8a5c','#fff7ee'];
 const deco=(x,y,z)=>{const q=group(r);q.position.set(x,y,z);return q};
-const screen=(w,h,p)=>{const c=document.createElement('canvas');c.width=960;c.height=600;const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;return{x:c.getContext('2d'),tex,m:add(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex,toneMapped:false}),0,0,0,p,false)}};
+const screen=(w,h,p,pw=960,ph=600)=>{const c=document.createElement('canvas');c.width=pw;c.height=ph;const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;return{x:c.getContext('2d'),tex,m:add(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex,toneMapped:false}),0,0,0,p,false)}};
 // Furniture
 box(4.2,.12,1.25,wood,-.5,.74,-1.15,r);for(const x of [-2.45,1.45])for(const z of [-1.6,-.7])box(.12,.7,.12,'#59616b',x,.35,z,r);
 box(3.3,.03,2,'#f2788f',.35,.03,1.05,r);box(2.1,.1,.9,wood,.25,.42,1.05,r);for(const x of [-.65,1.15])for(const z of [.72,1.38])box(.1,.37,.1,'#59616b',x,.2,z,r);
@@ -680,7 +694,7 @@ const nap=!c.shy&&!run&&st.pick<0&&Math.sin(t*.35)>.1;eyes.scale.y=mix(eyes.scal
 tail.rotation.set(mix(-1.25,.1,o.up),(1-o.up)*.7+Math.sin(t*(run?9:1.5))*.25,Math.sin(t*1.5)*.1);legs.forEach((m,i)=>{m.visible=o.up>.25;m.rotation.x=Math.sin(t*c.speed*7+(i===0||i===3?0:Math.PI))*.7*o.up});paws.visible=o.up<=.25};
 return o};
 const lily=cat({name:'Lily',fur:'#83766a',dark:'#38312c',belly:'#ab9d8d',mask:'#978878',muzzle:'#fff3e6',nose:'#d9805f',ear:'#7a6956',eye:'#b9cf6e',tail:'#6f604f',leg:'#a08c75',collar:'#ff5a1f',stripes:true,wide:1.2,long:1.02,face:1.2,speed:1.15,wait:8,breath:1.5,
-spots:[[.2,.04,2.25,-.25,-1,0,1],[1.35,.02,2.23,.3,-1,1,1],[2.25,.14,1.35,-.5],[.32,.47,1.08,.25],[-1.3,.05,1.65,.9],[-1.28,.87,-.92,.3,0],[-.25,.65,1.1,.3]]}),peeks=[[-.42,.8,-.86,-.55],[.84,.8,-.82,-.25],[1.86,.02,-.88,.35],[-2.2,.8,-.85,.35]];
+spots:[[.2,.04,2.25,-.25,-1,0,1],[1.35,.02,2.23,.3,-1,1,1],[2.25,.14,1.35,-.5],[.32,.47,1.08,.25],[-1.3,.05,1.65,.9],[-1.28,.87,-.92,.3,0],[-.25,.65,1.1,.3]]}),peeks=[[-.42,.8,-.86,-.55],[.84,.8,-.82,-.25],[1.86,.02,-.88,.35],[-2.2,.8,-.85,.35],[2.25,.14,1.35,-.5]];
 const luna=cat({name:'Luna',fur:'#c0b6ac',dark:'#5f5b64',belly:'#d3cac0',mask:'#7b767d',muzzle:'#c9c0ba',nose:'#8a6258',ear:'#6c6870',eye:'#6fb1ee',tail:'#77727a',leg:'#837e85',collar:'#2f6fed',wide:.84,long:1.06,face:.94,speed:3.3,wait:13,breath:2.2,shy:true,
 spots:[[1.35,.02,2.23,.3,-1,1],[.95,.02,-1.15,-.1],[.25,.02,1.05,.3],[2.72,.02,-1.35,-.5],[-1.7,.02,-1.1,.4]]});
 app.pets=pets;for(const o of pets){const h=o.hat=live(group(o.head));add(new THREE.SphereGeometry(.052,14,8,0,6.3,0,1.57),'#ffd23f',0,0,0,h);cyl(.07,.008,'#ffd23f',0,.002,.012,h,18);h.position.set(0,.078*o.face,.012);h.visible=false}
@@ -735,7 +749,18 @@ const l=on(2.2,.5);x.fillStyle='#ffc93d';x.fillRect(480-200*l,306,400*l,6);x.glo
 const k=on(3,.28);if(k>0){x.save();x.translate(818,448);x.rotate(-.18);x.scale(mix(2.4,1,ease(k)),mix(2.4,1,ease(k)));x.globalAlpha=k;for(const q of [-1,1]){x.fillStyle='#d9420b';x.beginPath();x.moveTo(q*6,30);x.lineTo(q*46,96);x.lineTo(q*22,92);x.lineTo(q*4,104);x.fill()}x.fillStyle='#ff5a1f';x.beginPath();for(let i=0;i<32;i++){const a=i/32*Math.PI*2,R=i%2?50:60;x.lineTo(Math.cos(a)*R,Math.sin(a)*R)}x.fill();x.fillStyle='#fffaf0';x.beginPath();x.moveTo(0,-26);x.lineTo(40,-8);x.lineTo(0,10);x.lineTo(-40,-8);x.fill();x.fillRect(-22,2,44,18);x.restore()}dip.tex.needsUpdate=true};
 const bits=new THREE.InstancedMesh(new THREE.PlaneGeometry(.028,.018),new THREE.MeshBasicMaterial({side:THREE.DoubleSide}),80),bit=new THREE.Object3D(),toss=Array.from({length:80},()=>[(Math.random()-.5)*1.5,.7+Math.random()*1.3,.25+Math.random()*.7,Math.random()*6]);toss.forEach((q,i)=>bits.setColorAt(i,new THREE.Color(['#ff5a1f','#ffc93d','#45b9b9','#5f92f7','#f2788f','#9d84f0'][i%6])));bits.frustumCulled=false;bits.visible=false;bits.raycast=()=>{};g.add(bits);
 const party=e=>{const u=e-3.05;bits.visible=u>0&&u<3.2;if(!bits.visible)return;toss.forEach(([a,b,c,d],i)=>{bit.position.set(a*Math.min(1.4,u*1.3),.3+b*u-1.05*u*u,.06+c*Math.min(1,u));bit.rotation.set(u*5+d,u*4+d,d);bit.scale.setScalar(clamp((3.2-u)*2));bit.updateMatrix();bits.setMatrixAt(i,bit.matrix)});bits.instanceMatrix.needsUpdate=true};
-app.projects.push({n:'My diploma'});
+app.projects.push({n:'My diploma'},{n:'My résumé'});
+// Résumé: a clipboard that comes off the wall and writes itself. Its projects and degree open the real thing in this room
+const cv=prop(r,1.62,1.2,-2.4,.78,.56,.12),wall=cv.position.clone(),held=new THREE.Vector3(.3,1.24,.6);cv.userData.view=[.3,1.735,.6,1.74,2.08];box(.56,.76,.03,'#8a5a3a',0,.39,0,cv);box(.2,.05,.04,'#59616b',0,.765,.02,cv);const sheetCv=screen(.5,.7,cv,1000,1400);sheetCv.m.position.set(0,.385,.018);
+const cvRows=[[838,928,0],[928,1018,1],[1018,1108,2],[1180,1330,3]];app.cvHit=e=>{const u=ray.intersectObject(sheetCv.m)[0]?.uv,y=u&&(1-u.y)*1400;return cvRows.find(q=>y>=q[0]&&y<q[1])?.[2]??-1};
+const writeCv=e=>{const x=sheetCv.x,on=(a,b=.35)=>clamp((e-a)/b),tr=app.tr,T=(m,X,y,z,c,wt,at,face='Figtree')=>{const u=on(at);if(!u)return;let k=z;do x.font=`${wt} ${k}px "${face}",sans-serif`;while(x.measureText(m).width>930-X&&--k>16);x.globalAlpha=u;x.fillStyle=c;x.fillText(m.slice(0,Math.ceil(m.length*u)),X,y);x.globalAlpha=1};
+const ink='#14202b',soft='#526070',hot='#c93c08';x.textAlign='left';x.textBaseline='middle';x.fillStyle='#fffdf8';x.fillRect(0,0,1000,1400);
+T('Ricardo Gontarz',70,128,124,ink,900,.5,'Big Shoulders Display');T(tr('Software engineer')+', '+tr('Paraná, Brazil'),70,214,38,soft,600,.9);x.fillStyle='#ff5a1f';x.fillRect(70,258,860*on(1.1,.5),8);
+T(tr('Experience'),70,322,36,hot,700,1.4);T('SubBase',70,378,44,ink,700,1.5);
+x.fillStyle='#ffc93d';x.fillRect(83,436,6,318*on(1.7,.9));
+[['Mid level','I plan changes, test them, review them and release them.'],['Software engineer','I work on the screen, the server and the database.'],['Data entry','I learned the business by typing it.']].forEach(([a,b],i)=>{const y=440+i*112,u=on(1.7+i*.3);x.fillStyle='#ff5a1f';x.beginPath();x.arc(86,y,15*u,0,7);x.fill();T(tr(a),126,y,40,ink,700,1.75+i*.3);T(tr(b),126,y+44,32,soft,500,1.85+i*.3)});
+T(tr('Projects'),70,804,36,hot,700,2.7);[['Shoreline','a Mac app for the trackpad'],['Receipt reader','my thesis, an AI tool'],['Balanced tree','a search tree that stays quick']].forEach(([a,b],i)=>{const y=883+i*90,at=2.8+i*.15,u=on(at);x.globalAlpha=u;x.fillStyle='#eef2f5';x.beginPath();x.roundRect(60,y-39,880,78,16);x.fill();x.globalAlpha=1;T(tr(a),84,y,38,ink,700,at);x.font='700 38px "Figtree",sans-serif';const w=x.measureText(tr(a)).width;T(tr(b),84+w+22,y,31,soft,500,at+.05);T('›',896,y-3,52,hot,700,at)});
+T(tr('Education'),70,1152,36,hot,700,3.3);{const u=on(3.4);x.globalAlpha=u;x.fillStyle='#eef2f5';x.beginPath();x.roundRect(60,1184,880,142,16);x.fill();x.globalAlpha=1}T(tr('Software Engineering')+', UTFPR',84,1229,38,ink,700,3.4);T(tr('2022 to 2026. See my diploma'),84,1282,32,soft,500,3.5);T('›',896,1252,52,hot,700,3.4);sheetCv.tex.needsUpdate=true};
 props.forEach(q=>{q.userData.dot=add(new THREE.SphereGeometry(.045,10,8),new THREE.MeshBasicMaterial({color:'#fff'}),0,q.userData.h+.1,0,q,false);live(q.userData.dot)});
 let was=-1,begin=0,odd=0,sayMac='',sayRead='';
 moves[5]=(t,q)=>{const pick=st.pick;if(pick!==was){was=pick;begin=t;if(pick===0&&!calm)app.macMode(0,t);if(!calm){if(pick>=0)lily.go(peeks[pick],t);else lily.next=t+4}}tipf.visible=!(lily.to[4]===0);const e=t-begin;odd++;
@@ -744,8 +769,9 @@ const X=n===0?-.43:n===1?.43:n<4?mix(-.34,.34,u):Math.sin(u*3)*.15,Z=n===0?mix(.
 if(calm||pick===1||pick<0&&odd%4===2)sayRead=reading(calm?10.5:(pick===1?e:t)%loop);
 const span=steps.length*pace+4,sayTree=grow(pick===2&&!calm?e%span:span);
 if(calm||pick===3||odd%90===1)paint(pick===3&&!calm?e:99);if(due&&Math.abs(s-6)<.3){due=false;const at=luna.spots.find(q=>near2([q[0],q[2]],[lily.to[0],lily.to[2]])>.6);if(calm)luna.to=at;else{luna.go(at,t);cheer=t+luna.took;bits.position.set(at[0]+2.52,at[1]-.9,at[2]+2.4)}}
+if(calm||(pick===4&&e<4.2)||odd%90===45)writeCv(pick===4&&!calm?e:99);{const up=pick===4,k=calm?1:Math.min(1,q*.75);cv.position.lerp(up?held:wall,k);cv.rotation.set(mix(cv.rotation.x,up?-.36:0,k),mix(cv.rotation.y,up?.24:0,k),0);cv.userData.dot.visible=!up}
 if(!calm){if(pick===3){cheer=0;bits.position.set(0,0,0);party(e)}else party(cheer&&t>cheer?t-cheer+3.05:0)}
-app.caption=[sayMac,sayRead,sayTree,e<3&&!calm?'2022 to 2026, one floor at a time':'Graduated in 2026'][pick]||'';
+app.caption=[sayMac,sayRead,sayTree,e<3&&!calm?'2022 to 2026, one floor at a time':'Graduated in 2026',e<4&&!calm?'My story on one page':'Choose a project or my degree to see it'][pick]||'';
 props.forEach((o,i)=>{o.scale.setScalar(mix(o.scale.x,i===hover&&pick!==i?1.08:1,Math.min(1,q*1.6)));const d=o.userData.dot;d.visible=pick<0;d.scale.setScalar(1+.35*Math.sin(t*3+i))});
 globe.rotation.y=t*.7;plant.rotation.z=Math.sin(t*.9)*(pick===2?.008:.02);pets.forEach(o=>{if(!calm&&t>o.next&&!(o===lily&&pick>=0))o.roam(t);o.move(t,q)});const d=new Date;mm.rotation.z=-d.getMinutes()/30*Math.PI;hh.rotation.z=-(d.getHours()%12+d.getMinutes()/60)/6*Math.PI;
 puff.forEach((m,i)=>{const u=(t*.4+i/2)%1;m.position.set(Math.sin(u*6)*.04,.25+u*.3,0);m.scale.setScalar(Math.sin(u*Math.PI))})}}];
@@ -769,7 +795,7 @@ const found=n=>{if(caught.has(n))return false;caught.add(n);tally();if(caught.si
 const foundSay=()=>caught.size>5?["That's all six! Luna got promoted."]:['Found her! {} of 6.',caught.size];
 seek.firstElementChild.addEventListener('click',()=>{const n=Math.round(s);if(caught.size>5){scrollTo({top:spots[6],behavior:calm?'auto':'smooth'});return}
 if(caught.has(n))hint('You found her here. Try floor {}.',[1,2,3,4,5,6].find(i=>!caught.has(i)));else hint(['Look behind the columns.','Look under the desk.','Look behind the server.','Look behind the release line.','Look behind the graduation cap.','Look in the boxes, under the tables and by the plant.'][n-1])});
-let told=false;const greetSeek=n=>{const on=n>0&&n<7;seek.classList.toggle('off',!on);if(on&&!told){told=true;hint('Luna is hiding on all six floors. Can you find her?')}};
+let told=false;const greetSeek=n=>{const on=n>0&&n<7&&st.pick<0;seek.classList.toggle('off',!on);if(on&&!told){told=true;hint('Luna is hiding on all six floors. Can you find her?')}};
 // Camera and daylight, one entry for each stop
 const shots=[[.62,31,7.4,.2],...[.5,.86,.56,.9,.52,.84].map((a,i)=>i===5?[.24,10.4,i*H+1.15,.4]:[a,15,i*H+1.5,.2]),[.45,33,7.5,.16]];
 const day=[['#8fc9ea','#ffe3c4','#ffd9ad',2.5,1.6,0],['#74bdec','#e6f3f8','#fff1dc',2.8,1.7,0],['#5fb2ea','#dff1fa','#fffaf0',3,1.8,0],['#62b1e6','#e4f2f6','#fff6e2',3,1.8,0],['#7db4e0','#ffe9c9','#ffe3b0',2.8,1.6,0],['#8f9fd6','#ffc79a','#ffc080',2.6,1.4,.25],['#6d67ae','#ff9f76','#ff9a5e',2.1,1.15,.6],['#0c1436','#333c78','#8fa4ff',.75,.6,1]]
@@ -829,11 +855,13 @@ if(calm)addEventListener('scroll',go,{passive:true});
 else addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1}},{passive:true});
 document.fonts?.ready.then(()=>{measure();go()});
 
+app.cvPoint=y=>{const v=props[4].localToWorld(new THREE.Vector3(0,.385+.35-y/1400*.7,.018)).project(cam);return [(v.x+1)/2*innerWidth,(1-v.y)/2*vh]};
 app.propAt=i=>{const v=props[i].getWorldPosition(new THREE.Vector3());v.y+=props[i].userData.h/2;v.project(cam);return [(v.x+1)/2*innerWidth,(1-v.y)/2*vh]};
 // Click a floor to go to it
 const ray=new THREE.Raycaster(),pt=new THREE.Vector2();
 const hit=e=>{if(e.target.closest('a,button,input,textarea,label,.card,.reach'))return -1;pt.set(e.clientX/innerWidth*2-1,1-e.clientY/vh*2);ray.setFromCamera(pt,cam);const h=ray.intersectObject(tower,true).find(o=>{for(let p=o.object;p;p=p.parent)if(!p.visible)return false;return true});let o=h?.object;while(o&&o.userData.i===undefined)o=o.parent;return o?o.userData.i:-1};
-const over=e=>{if(Math.abs(s-6)>.45||e.target.closest?.('a,button,input,select,.card'))return -1;pt.set(e.clientX/innerWidth*2-1,1-e.clientY/vh*2);ray.setFromCamera(pt,cam);let o=ray.intersectObjects(props,true)[0]?.object;while(o&&o.userData.p===undefined)o=o.parent;return o?o.userData.p:-1};
+// The clipboard hangs behind the plant's wide click area, so it is asked first
+const over=e=>{if(Math.abs(s-6)>.45||e.target.closest?.('a,button,input,select,.card'))return -1;pt.set(e.clientX/innerWidth*2-1,1-e.clientY/vh*2);ray.setFromCamera(pt,cam);if(ray.intersectObject(props[4],true).length)return 4;let o=ray.intersectObjects(props,true)[0]?.object;while(o&&o.userData.p===undefined)o=o.parent;return o?o.userData.p:-1};
 // Whichever is in front answers, a cat or a project
 const petAt=e=>{if(Math.abs(s-6)>.45||e.target.closest?.('a,button,input,textarea,.card'))return -1;pt.set(e.clientX/innerWidth*2-1,1-e.clientY/vh*2);ray.setFromCamera(pt,cam);let o=ray.intersectObjects([...props,...pets.map(q=>q.g)],true)[0]?.object;while(o&&o.userData.pet===undefined&&o.userData.p===undefined)o=o.parent;return o?.userData.pet??-1};
 app.petAt=i=>{const v=pets[i].g.getWorldPosition(new THREE.Vector3());v.y+=.2;v.project(cam);return [(v.x+1)/2*innerWidth,(1-v.y)/2*vh]};
@@ -842,7 +870,7 @@ const greet=i=>{const o=pets[i],had=caught.size>5;talk={o,say:o.shy&&found(6)?fo
 const hidAt=e=>{const n=Math.round(s);if(n<1||n>5||caught.has(n)||Math.abs(s-n)>.45||e.target.closest?.('a,button,input,textarea,label,.tale,.demo'))return 0;pt.set(e.clientX/innerWidth*2-1,1-e.clientY/vh*2);ray.setFromCamera(pt,cam);return ray.intersectObject(app.hides[n-1].g,true).length?n:0};
 app.hidAt=i=>{const v=app.hides[i-1].g.getWorldPosition(new THREE.Vector3());v.y+=.25;v.project(cam);return [(v.x+1)/2*innerWidth,(1-v.y)/2*vh]};
 addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.target.closest?.('dialog'))return;hoverPet=petAt(e);hover=hoverPet>=0?-1:over(e);document.body.style.cursor=hover>=0||hoverPet>=0||hidAt(e)?'pointer':'';if(calm)go()},{passive:true});
-addEventListener('click',e=>{if(e.target.closest?.('dialog'))return;const l=hidAt(e);if(l){const o=app.hides[l-1];o.at=clock;found(l);talk={o,floor:l,say:foundSay()};go();return}const c=petAt(e);if(c>=0){greet(c);return}const q=over(e);if(q>=0){app.show(q);return}if(st.pick>=0&&!e.target.closest?.('a,button,.card')){app.show(-1);return}const n=hit(e);if(n>=0&&n+1!==Math.round(s))scrollTo({top:spots[n+1],behavior:calm?'auto':'smooth'})});
+addEventListener('click',e=>{if(e.target.closest?.('dialog'))return;const l=hidAt(e);if(l){const o=app.hides[l-1];o.at=clock;found(l);talk={o,floor:l,say:foundSay()};go();return}const c=petAt(e);if(c>=0){greet(c);return}const q=over(e);if(q===4&&st.pick===4){const to=app.cvHit();if(to>=0)app.show(to);return}if(q>=0){app.show(q);return}if(st.pick>=0&&!e.target.closest?.('a,button,.card')){app.show(-1);return}const n=hit(e);if(n>=0&&n+1!==Math.round(s))scrollTo({top:spots[n+1],behavior:calm?'auto':'smooth'})});
 // Links to a floor land where that floor is in view, not at the top of its section
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const n=stops.findIndex(x=>'#'+x.id===a.getAttribute('href'));if(n<0)return;e.preventDefault();history.replaceState(null,'',a.getAttribute('href'));scrollTo({top:spots[n],behavior:calm?'auto':'smooth'})});
 resize();
