@@ -296,6 +296,13 @@ html:has(dialog[open]){overflow:hidden}
 <script>const PT={
 "Résumé": "Currículo",
 "My résumé": "Meu currículo",
+"My contacts": "Meus contatos",
+"is calling you": "está te ligando",
+"Connecting": "Conectando",
+"Send me a message": "Me mande uma mensagem",
+"See my code": "Veja meu código",
+"Leave a message on this page": "Deixe um recado nesta página",
+"Choose how to reach me": "Escolha como falar comigo",
 "Paraná, Brazil": "Paraná, Brasil",
 "Experience": "Experiência",
 "Education": "Formação",
@@ -751,7 +758,7 @@ const nap=!c.shy&&!run&&st.pick<0&&Math.sin(t*.35)>.1;eyes.scale.y=mix(eyes.scal
 tail.rotation.set(mix(-1.25,.1,o.up),(1-o.up)*.7+Math.sin(t*(run?9:1.5))*.25,Math.sin(t*1.5)*.1);legs.forEach((m,i)=>{m.visible=o.up>.25;m.rotation.x=Math.sin(t*c.speed*7+(i===0||i===3?0:Math.PI))*.7*o.up});paws.visible=o.up<=.25};
 return o};
 const lily=cat({name:'Lily',fur:'#83766a',dark:'#38312c',belly:'#ab9d8d',mask:'#978878',muzzle:'#fff3e6',nose:'#d9805f',ear:'#7a6956',eye:'#b9cf6e',tail:'#6f604f',leg:'#a08c75',collar:'#ff5a1f',stripes:true,wide:1.2,long:1.02,face:1.2,speed:1.15,wait:8,breath:1.5,
-spots:[[.2,.04,2.25,-.25,-1,0,1],[1.35,.02,2.23,.3,-1,1,1],[2.25,.14,1.35,-.5],[.32,.47,1.08,.25],[-1.3,.05,1.65,.9],[-1.28,.87,-.92,.3,0],[-.25,.65,1.1,.3]]}),peeks=[[-.42,.8,-.86,-.55],[.84,.8,-.82,-.25],[1.86,.02,-.88,.35],[-2.2,.8,-.85,.35],[2.25,.14,1.35,-.5]];
+spots:[[.2,.04,2.25,-.25,-1,0,1],[1.35,.02,2.23,.3,-1,1,1],[2.25,.14,1.35,-.5],[.32,.47,1.08,.25],[-1.3,.05,1.65,.9],[-1.28,.87,-.92,.3,0],[-.25,.65,1.1,.3]]}),peeks=[[-.42,.8,-.86,-.55],[.84,.8,-.82,-.25],[1.86,.02,-.88,.35],[-2.2,.8,-.85,.35],[2.25,.14,1.35,-.5],[2.25,.14,1.35,-.5]];
 const luna=cat({name:'Luna',fur:'#c0b6ac',dark:'#5f5b64',belly:'#d3cac0',mask:'#7b767d',muzzle:'#c9c0ba',nose:'#8a6258',ear:'#6c6870',eye:'#6fb1ee',tail:'#77727a',leg:'#837e85',collar:'#2f6fed',wide:.84,long:1.06,face:.94,speed:3.3,wait:13,breath:2.2,shy:true,
 spots:[[1.35,.02,2.23,.3,-1,1],[.95,.02,-1.15,-.1],[.25,.02,1.05,.3],[2.72,.02,-1.35,-.5],[-1.7,.02,-1.1,.4]]});
 app.pets=pets;for(const o of pets){const h=o.hat=live(group(o.head));add(new THREE.SphereGeometry(.052,14,8,0,6.3,0,1.57),'#ffd23f',0,0,0,h);cyl(.07,.008,'#ffd23f',0,.002,.012,h,18);h.position.set(0,.078*o.face,.012);h.visible=false}
@@ -806,7 +813,7 @@ const l=on(2.2,.5);x.fillStyle='#ffc93d';x.fillRect(480-200*l,306,400*l,6);x.glo
 const k=on(3,.28);if(k>0){x.save();x.translate(818,448);x.rotate(-.18);x.scale(mix(2.4,1,ease(k)),mix(2.4,1,ease(k)));x.globalAlpha=k;for(const q of [-1,1]){x.fillStyle='#d9420b';x.beginPath();x.moveTo(q*6,30);x.lineTo(q*46,96);x.lineTo(q*22,92);x.lineTo(q*4,104);x.fill()}x.fillStyle='#ff5a1f';x.beginPath();for(let i=0;i<32;i++){const a=i/32*Math.PI*2,R=i%2?50:60;x.lineTo(Math.cos(a)*R,Math.sin(a)*R)}x.fill();x.fillStyle='#fffaf0';x.beginPath();x.moveTo(0,-26);x.lineTo(40,-8);x.lineTo(0,10);x.lineTo(-40,-8);x.fill();x.fillRect(-22,2,44,18);x.restore()}dip.tex.needsUpdate=true};
 const bits=new THREE.InstancedMesh(new THREE.PlaneGeometry(.028,.018),new THREE.MeshBasicMaterial({side:THREE.DoubleSide}),80),bit=new THREE.Object3D(),toss=Array.from({length:80},()=>[(Math.random()-.5)*1.5,.7+Math.random()*1.3,.25+Math.random()*.7,Math.random()*6]);toss.forEach((q,i)=>bits.setColorAt(i,new THREE.Color(['#ff5a1f','#ffc93d','#45b9b9','#5f92f7','#f2788f','#9d84f0'][i%6])));bits.frustumCulled=false;bits.visible=false;bits.raycast=()=>{};g.add(bits);
 const party=e=>{const u=e-3.05;bits.visible=u>0&&u<3.2;if(!bits.visible)return;toss.forEach(([a,b,c,d],i)=>{bit.position.set(a*Math.min(1.4,u*1.3),.3+b*u-1.05*u*u,.06+c*Math.min(1,u));bit.rotation.set(u*5+d,u*4+d,d);bit.scale.setScalar(clamp((3.2-u)*2));bit.updateMatrix();bits.setMatrixAt(i,bit.matrix)});bits.instanceMatrix.needsUpdate=true};
-app.projects.push({n:'My diploma'},{n:'My résumé'});
+app.projects.push({n:'My diploma'},{n:'My résumé'},{n:'My contacts'});
 // Résumé: a clipboard that comes off the wall and writes itself. Its projects and degree open the real thing in this room
 const cv=prop(r,1.62,1.2,-2.4,.78,.56,.12),wall=cv.position.clone(),held=new THREE.Vector3(.3,1.24,.6);cv.userData.view=[.3,1.735,.6,1.74,2.08];box(.56,.76,.03,'#8a5a3a',0,.39,0,cv);box(.2,.05,.04,'#59616b',0,.765,.02,cv);const sheetCv=screen(.5,.7,cv,1000,1400);sheetCv.m.position.set(0,.385,.018);
 const cvRows=[[838,928,0],[928,1018,1],[1018,1108,2],[1180,1330,3]];app.cvHit=e=>{const u=ray.intersectObject(sheetCv.m)[0]?.uv,y=u&&(1-u.y)*1400;return cvRows.find(q=>y>=q[0]&&y<q[1])?.[2]??-1};
@@ -818,8 +825,20 @@ x.fillStyle='#ffc93d';x.fillRect(83,436,6,318*on(1.7,.9));
 [['Mid level','I plan changes, test them, review them and release them.'],['Software engineer','I work on the screen, the server and the database.'],['Data entry','I learned the business by typing it.']].forEach(([a,b],i)=>{const y=440+i*112,u=on(1.7+i*.3);x.fillStyle='#ff5a1f';x.beginPath();x.arc(86,y,15*u,0,7);x.fill();T(tr(a),126,y,40,ink,700,1.75+i*.3);T(tr(b),126,y+44,32,soft,500,1.85+i*.3)});
 T(tr('Projects'),70,804,36,hot,700,2.7);[['Shoreline','a Mac app for the trackpad'],['Receipt reader','my thesis, an AI tool'],['Balanced tree','a search tree that stays quick']].forEach(([a,b],i)=>{const y=883+i*90,at=2.8+i*.15,u=on(at);x.globalAlpha=u;x.fillStyle='#eef2f5';x.beginPath();x.roundRect(60,y-39,880,78,16);x.fill();x.globalAlpha=1;T(tr(a),84,y,38,ink,700,at);x.font='700 38px "Figtree",sans-serif';const w=x.measureText(tr(a)).width;T(tr(b),84+w+22,y,31,soft,500,at+.05);T('›',896,y-3,52,hot,700,at)});
 T(tr('Education'),70,1152,36,hot,700,3.3);{const u=on(3.4);x.globalAlpha=u;x.fillStyle='#eef2f5';x.beginPath();x.roundRect(60,1184,880,142,16);x.fill();x.globalAlpha=1}T(tr('Software Engineering')+', UTFPR',84,1229,38,ink,700,3.4);T(tr('2022 to 2026. See my diploma'),84,1282,32,soft,500,3.5);T('›',896,1252,52,hot,700,3.4);sheetCv.tex.needsUpdate=true};
+// Phone: rings on the table, comes up when answered, and its screen lists the ways to reach me
+box(.2,.05,.13,ink,1.14,.495,1.27,r);const tel=prop(r,1.14,.5,1.27,.58,.3,.3),telRest=tel.position.clone(),telHeld=new THREE.Vector3(.3,1.17,.6);tel.userData.view=[.3,1.735,.6,1.74,2.08];const ph=live(group(tel));ph.scale.setScalar(.5);
+const shell='#ffc93d',end=(y,x)=>add(new THREE.SphereGeometry(.05,14,10),shell,x,y,0,ph);box(.4,.9,.1,shell,0,.45,0,ph);for(const q of [-1,1]){cyl(.05,.8,shell,q*.2,.45,0,ph,16);end(.85,q*.2);end(.05,q*.2)}
+box(.41,.53,.02,ink,0,.51,.047,ph);cyl(.024,.24,ink,.17,1,-.01,ph,12);add(new THREE.SphereGeometry(.03,12,10),'#ff5a1f',.17,1.13,-.01,ph);for(let i=0;i<3;i++){const m=cyl(.009,.02,ink,(i-1)*.04,.82,.047,ph,10);m.rotation.x=Math.PI/2}
+for(let i=0;i<12;i++){const m=add(new THREE.SphereGeometry(1,14,10),i===0?'#3fbf7f':i===2?'#ff5a1f':'#fff7ee',(i%3-1)*.13,.2-(i/3|0)*.047,.05,ph);m.scale.set(.05,.018,.016)}
+const telS=screen(.38,.49,ph,760,980);telS.m.position.set(0,.51,.0585);bake(ph);
+const telRows=[['LinkedIn','Send me a message','#2f6fed',()=>open('https://www.linkedin.com/in/ricardo-gontarz-b3192b225/','_blank','noopener')],['GitHub','See my code','#14202b',()=>open('https://github.com/ricardogontarz','_blank','noopener')],['Write to me','Leave a message on this page','#d9420b',()=>{app.show(-1);document.querySelector('.top nav a[href="#contact"]').click()}],['Résumé','My story on one page','#1f7a55',()=>app.show(4)]];
+app.telHit=()=>{const u=ray.intersectObject(telS.m)[0]?.uv,y=u&&(1-u.y)*980;return u?telRows[Math.floor((y-170)/200)]?.[3]:undefined};
+const dial=(e,ring)=>{const x=telS.x,tr=app.tr,W=(m,X,y,z,c,wt,al='left')=>{let k=z;x.textAlign=al;do x.font=`${wt} ${k}px Figtree,sans-serif`;while(x.measureText(m).width>(al==='center'?680:X<650?650-X:90)&&--k>16);x.fillStyle=c;x.fillText(m,X,y)};x.textBaseline='middle';
+if(e<0||e<.9){const on=ring||e>=0;x.fillStyle=on?'#1d6b4b':'#14202b';x.fillRect(0,0,760,980);if(on){W('Ricardo',380,430,130,'#fff',800,'center');W(tr(e<0?'is calling you':'Connecting'),380,560,64,'#d3f1e3',600,'center')}else{const d=new Date;W(String(d.getHours()).padStart(2,0)+':'+String(d.getMinutes()).padStart(2,0),380,440,220,'#fff',800,'center');W(tr('My contacts'),380,610,64,'#c3ccd3',600,'center')}}
+else{x.fillStyle='#fffdf8';x.fillRect(0,0,760,980);W(tr('My contacts'),44,92,72,'#14202b',800);telRows.forEach(([a,b,c],i)=>{const u=ease(clamp((e-.9-i*.13)/.35)),y=170+i*200;if(!u)return;x.save();x.globalAlpha=u;x.translate((1-u)*120,0);x.fillStyle='#eef2f5';x.beginPath();x.roundRect(28,y,704,182,26);x.fill();x.fillStyle=c;x.beginPath();x.arc(112,y+91,56,0,7);x.fill();W(tr(a)[0],112,y+95,62,'#fff',800,'center');W(tr(a),194,y+66,56,'#14202b',800);W(tr(b),194,y+126,38,'#526070',600);W('›',680,y+86,80,'#c93c08',700);x.restore()})}
+telS.tex.needsUpdate=true};
 props.forEach(q=>{q.userData.dot=add(new THREE.SphereGeometry(.045,10,8),new THREE.MeshBasicMaterial({color:'#fff'}),0,q.userData.h+.1,0,q,false);live(q.userData.dot)});
-let was=-1,begin=0,odd=0,sayMac='',sayRead='';
+let was=-1,begin=0,odd=0,sayMac='',sayRead='',rang=null;
 moves[5]=(t,q)=>{const pick=st.pick;if(pick!==was){was=pick;begin=t;if(pick===0&&!calm)app.macMode(0,t);if(!calm){if(pick>=0)lily.go(peeks[pick],t);else lily.next=t+4}}tipf.visible=!(lily.to[4]===0);const e=t-begin;odd++;
 if(calm||pick===0||pick<0&&odd%4===0){const m=app.macStep(calm?null:t),n=m.mode,u=m.u;app.macPaint(lap.x,t);lap.tex.needsUpdate=true;sayMac=app.macSaid[n];keys.emissiveIntensity=m.keys*1.4;edges.forEach((o,i)=>o.material.emissiveIntensity=i===n?1:0);
 const X=n===0?-.43:n===1?.43:n<4?mix(-.34,.34,u):Math.sin(u*3)*.15,Z=n===0?mix(.7,1.02,u):n===1?mix(1.02,.7,u):n===2?.65:n===3?1.07:.86,k=calm?1:Math.min(1,q*2.1);tipf.position.x=mix(tipf.position.x,X,k);tipf.position.z=mix(tipf.position.z,Z,k)}
@@ -828,7 +847,8 @@ const span=steps.length*pace+4,sayTree=grow(pick===2&&!calm?e%span:span);
 if(calm||pick===3||odd%90===1)paint(pick===3&&!calm?e:99);if(due&&Math.abs(s-6)<.3){due=false;const at=luna.spots.find(q=>near2([q[0],q[2]],[lily.to[0],lily.to[2]])>.6);if(calm)luna.to=at;else{luna.go(at,t);cheer=t+luna.took;bits.position.set(at[0]+2.52,at[1]-.9,at[2]+2.4)}}
 if(calm||(pick===4&&e<4.2)||odd%90===45)writeCv(pick===4&&!calm?e:99);{const up=pick===4,k=calm?1:Math.min(1,q*.75);cv.position.lerp(up?held:wall,k);cv.rotation.set(mix(cv.rotation.x,up?-.36:0,k),mix(cv.rotation.y,up?.24:0,k),0);cv.userData.dot.visible=!up}
 if(!calm){if(pick===3){cheer=0;bits.position.set(0,0,0);party(e)}else party(cheer&&t>cheer?t-cheer+3.05:0)}
-app.caption=[sayMac,sayRead,sayTree,e<3&&!calm?'2022 to 2026, one floor at a time':'Graduated in 2026',e<4&&!calm?'My story on one page':'Choose a project or my degree to see it'][pick]||'';
+{const up=pick===5,k=calm?1:Math.min(1,q*.75),c=t%13,ring=!calm&&pick<0&&c<2.6,shake=ring&&c%1.3<.85?Math.sin(t*46)*.09:0;tel.position.lerp(up?telHeld:telRest,k);tel.rotation.set(mix(tel.rotation.x,up?-.36:-.16,k),mix(tel.rotation.y,up?.24:.5,k),shake);ph.scale.setScalar(mix(ph.scale.x,up?1:.5,k));tel.userData.dot.visible=!up;if(calm||up&&e<2.2||ring!==rang||odd%90===70){rang=ring;dial(up?calm?99:e:-1,ring)}}
+app.caption=[sayMac,sayRead,sayTree,e<3&&!calm?'2022 to 2026, one floor at a time':'Graduated in 2026',e<4&&!calm?'My story on one page':'Choose a project or my degree to see it','Choose how to reach me'][pick]||'';
 props.forEach((o,i)=>{o.scale.setScalar(mix(o.scale.x,i===hover&&pick!==i?1.08:1,Math.min(1,q*1.6)));const d=o.userData.dot;d.visible=pick<0;d.scale.setScalar(1+.35*Math.sin(t*3+i))});
 globe.rotation.y=t*.7;plant.rotation.z=Math.sin(t*.9)*(pick===2?.008:.02);pets.forEach(o=>{if(!calm&&t>o.next&&!(o===lily&&pick>=0))o.roam(t);o.move(t,q)});const d=new Date;mm.rotation.z=-d.getMinutes()/30*Math.PI;hh.rotation.z=-(d.getHours()%12+d.getMinutes()/60)/6*Math.PI;
 puff.forEach((m,i)=>{const u=(t*.4+i/2)%1;m.position.set(Math.sin(u*6)*.04,.25+u*.3,0);m.scale.setScalar(Math.sin(u*Math.PI))})}}];
@@ -913,12 +933,13 @@ else addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX
 document.fonts?.ready.then(()=>{measure();go()});
 
 app.cvPoint=y=>{const v=props[4].localToWorld(new THREE.Vector3(0,.385+.35-y/1400*.7,.018)).project(cam);return [(v.x+1)/2*innerWidth,(1-v.y)/2*vh]};
+app.telPoint=y=>{const v=props[5].children.find(o=>o.userData.live&&o.isGroup).localToWorld(new THREE.Vector3(0,.51+.245-y/980*.49,.0585)).project(cam);return [(v.x+1)/2*innerWidth,(1-v.y)/2*vh]};
 app.propAt=i=>{const v=props[i].getWorldPosition(new THREE.Vector3());v.y+=props[i].userData.h/2;v.project(cam);return [(v.x+1)/2*innerWidth,(1-v.y)/2*vh]};
 // Click a floor to go to it
 const ray=new THREE.Raycaster(),pt=new THREE.Vector2();
 const hit=e=>{if(e.target.closest('a,button,input,textarea,label,.card,.reach'))return -1;pt.set(e.clientX/innerWidth*2-1,1-e.clientY/vh*2);ray.setFromCamera(pt,cam);const h=ray.intersectObject(tower,true).find(o=>{for(let p=o.object;p;p=p.parent)if(!p.visible)return false;return true});let o=h?.object;while(o&&o.userData.i===undefined)o=o.parent;return o?o.userData.i:-1};
 // The clipboard hangs behind the plant's wide click area, so it is asked first
-const over=e=>{if(Math.abs(s-6)>.45||e.target.closest?.('a,button,input,select,.card'))return -1;pt.set(e.clientX/innerWidth*2-1,1-e.clientY/vh*2);ray.setFromCamera(pt,cam);if(ray.intersectObject(props[4],true).length)return 4;let o=ray.intersectObjects(props,true)[0]?.object;while(o&&o.userData.p===undefined)o=o.parent;return o?o.userData.p:-1};
+const over=e=>{if(Math.abs(s-6)>.45||e.target.closest?.('a,button,input,select,.card'))return -1;pt.set(e.clientX/innerWidth*2-1,1-e.clientY/vh*2);ray.setFromCamera(pt,cam);if(st.pick===5&&ray.intersectObject(props[5],true).length)return 5;if(ray.intersectObject(props[4],true).length)return 4;let o=ray.intersectObjects(props,true)[0]?.object;while(o&&o.userData.p===undefined)o=o.parent;return o?o.userData.p:-1};
 // Whichever is in front answers, a cat or a project
 const petAt=e=>{if(Math.abs(s-6)>.45||e.target.closest?.('a,button,input,textarea,.card'))return -1;pt.set(e.clientX/innerWidth*2-1,1-e.clientY/vh*2);ray.setFromCamera(pt,cam);let o=ray.intersectObjects([...props,...pets.map(q=>q.g)],true)[0]?.object;while(o&&o.userData.pet===undefined&&o.userData.p===undefined)o=o.parent;return o?.userData.pet??-1};
 app.petAt=i=>{const v=pets[i].g.getWorldPosition(new THREE.Vector3());v.y+=.2;v.project(cam);return [(v.x+1)/2*innerWidth,(1-v.y)/2*vh]};
@@ -927,7 +948,7 @@ const greet=i=>{const o=pets[i],had=caught.size>5;talk={o,say:o.shy&&found(6)?fo
 const hidAt=e=>{const n=Math.round(s);if(n<1||n>5||caught.has(n)||Math.abs(s-n)>.45||e.target.closest?.('a,button,input,textarea,label,.tale,.demo'))return 0;pt.set(e.clientX/innerWidth*2-1,1-e.clientY/vh*2);ray.setFromCamera(pt,cam);return ray.intersectObject(app.hides[n-1].g,true).length?n:0};
 app.hidAt=i=>{const v=app.hides[i-1].g.getWorldPosition(new THREE.Vector3());v.y+=.25;v.project(cam);return [(v.x+1)/2*innerWidth,(1-v.y)/2*vh]};
 addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.target.closest?.('dialog'))return;hoverPet=petAt(e);hover=hoverPet>=0?-1:over(e);document.body.style.cursor=hover>=0||hoverPet>=0||hidAt(e)?'pointer':'';if(calm)go()},{passive:true});
-addEventListener('click',e=>{if(e.target.closest?.('dialog'))return;const l=hidAt(e);if(l){const o=app.hides[l-1];o.at=clock;found(l);talk={o,floor:l,say:foundSay()};go();return}const c=petAt(e);if(c>=0){greet(c);return}const q=over(e);if(q===4&&st.pick===4){const to=app.cvHit();if(to>=0)app.show(to);return}if(q>=0){app.show(q);return}if(st.pick>=0&&!e.target.closest?.('a,button,.card')){app.show(-1);return}const n=hit(e);if(n>=0&&n+1!==Math.round(s))scrollTo({top:spots[n+1],behavior:calm?'auto':'smooth'})});
+addEventListener('click',e=>{if(e.target.closest?.('dialog'))return;const l=hidAt(e);if(l){const o=app.hides[l-1];o.at=clock;found(l);talk={o,floor:l,say:foundSay()};go();return}const c=petAt(e);if(c>=0){greet(c);return}const q=over(e);if(q===4&&st.pick===4){const to=app.cvHit();if(to>=0)app.show(to);return}if(q===5&&st.pick===5){app.telHit()?.();return}if(q>=0){app.show(q);return}if(st.pick>=0&&!e.target.closest?.('a,button,.card')){app.show(-1);return}const n=hit(e);if(n>=0&&n+1!==Math.round(s))scrollTo({top:spots[n+1],behavior:calm?'auto':'smooth'})});
 // Links to a floor land where that floor is in view, not at the top of its section
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const n=stops.findIndex(x=>'#'+x.id===a.getAttribute('href'));if(n<0)return;e.preventDefault();history.replaceState(null,'',a.getAttribute('href'));scrollTo({top:spots[n],behavior:calm?'auto':'smooth'})});
 resize();
