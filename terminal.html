@@ -20,7 +20,6 @@ header a{white-space:nowrap;color:#ffc93d;padding:11px 0}
 #me{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;padding:12px;border-right:1px solid #2c3f4e}
 #face{display:block;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:pan-y;border-radius:12px}
 #face canvas{display:block}
-#look{color:#ffc93d;margin:6px 0 0;text-align:center}#look small{display:block;color:#9fb0bd;font-size:14px}
 #term{display:flex;flex-direction:column;min-width:0;min-height:0}
 #out{flex:1;overflow:auto;padding:16px 20px;overflow-wrap:anywhere;overscroll-behavior:contain}
 #out>div{margin-bottom:14px;white-space:pre-wrap}#out a{color:#ffc93d}
@@ -33,9 +32,9 @@ form{display:flex;align-items:center;gap:10px;margin:0 20px max(10px,env(safe-ar
 input{flex:1;min-width:0;height:48px;font:inherit;color:#fff;caret-color:#ffc93d;background:none;border:0;outline:0}
 input::placeholder{color:#9fb0bd}form:focus-within{border-color:#ffc93d}
 button:focus-visible,a:focus-visible,#out:focus-visible{outline:2px solid #ffc93d;outline-offset:2px}
-@media(max-width:820px) and (min-height:481px){main{grid:44px minmax(0,38fr) minmax(0,62fr)/minmax(0,1fr)}#me{border:0;border-bottom:1px solid #2c3f4e;padding:6px}#look{margin:2px 0 0;font-size:15px}#look small{display:inline;margin-left:8px}#tries{flex-wrap:nowrap;overflow-x:auto}}
+@media(max-width:820px) and (min-height:481px){main{grid:44px minmax(0,38fr) minmax(0,62fr)/minmax(0,1fr)}#me{border:0;border-bottom:1px solid #2c3f4e;padding:6px}#tries{flex-wrap:nowrap;overflow-x:auto}}
 @media(max-width:360px){header b{display:none}}
-@media(max-height:480px){#tries{flex-wrap:nowrap;overflow-x:auto}#look small{display:none}}
+@media(max-height:480px){#tries{flex-wrap:nowrap;overflow-x:auto}}
 /* With a phone keyboard open there is no room for both */
 @media(max-width:820px) and (max-height:480px) and (orientation:portrait),(max-width:560px) and (max-height:480px){main{grid:44px minmax(0,1fr)/minmax(0,1fr)}#me{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -44,7 +43,7 @@ button:focus-visible,a:focus-visible,#out:focus-visible{outline:2px solid #ffc93
 <body>
 <main>
 <header><b style="background:#ff5f57"></b><b style="background:#febc2e"></b><b style="background:#28c840"></b><h1>ricardo@building</h1><a href="./" id="home">3D building</a></header>
-<section id="me"><button id="face" type="button"><canvas></canvas></button><p id="look"></p></section>
+<section id="me"><button id="face" type="button"><canvas></canvas></button></section>
 <section id="term">
 <div id="out" role="log" aria-live="polite" tabindex="0"></div>
 <div id="tries"></div>
@@ -62,9 +61,8 @@ const L=(en,pt)=>lang==='pt'?pt:en
 const cv=$('face').firstChild,x=cv.getContext('2d'),{w:C,h:R,pal,f:LOOKS}=FACES,N=C*R
 const tint=c=>{const o=c.charCodeAt(0);return pal[o-(o<92?35:36)]}
 const px=new Float32Array(N),py=new Float32Array(N),vx=new Float32Array(N),vy=new Float32Array(N),late=new Float32Array(N)
-let look=5,shown=new Array(N).fill(5),turn=3.9,goal=3.9,cw=6,ch=11,hand=null,idle=0,live=0,morph=0,old=0
-const names=()=>L(['University','Data entry','Engineer','Mid level','Degree','Today'],['Faculdade','Entrada de dados','Engenharia','Pleno','Formatura','Hoje'])
-const size=()=>{const box=$('me').getBoundingClientRect(),room=box.height-(innerWidth>820?90:44);if(box.width<50)return
+let look=3,shown=new Array(N).fill(3),turn=3.9,goal=3.9,cw=6,ch=11,hand=null,idle=0,live=0,morph=0,old=0
+const size=()=>{const box=$('me').getBoundingClientRect(),room=box.height-(innerWidth>820?40:14);if(box.width<50)return
   const w=Math.min(box.width-24,room*C*.6/(R*1.12),640),k=Math.min(2,devicePixelRatio||1);cw=w/C;ch=cw/.6*1.12;cv.width=w*k;cv.height=ch*R*k;cv.style.width=w+'px';cv.style.height=ch*R+'px';x.setTransform(k,0,0,k,0,0);wake()}
 const paint=()=>{x.clearRect(0,0,C*cw,R*ch);x.font=`700 ${cw/.6}px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace`;x.textBaseline='top';const a=Math.max(0,Math.min(6,Math.round(turn)));let last=''
   for(let i=0;i<N;i++){const [t,c]=LOOKS[shown[i]][a];if(t[i]===' ')continue;if(c[i]!==last){last=c[i];x.fillStyle=tint(last)}x.fillText(t[i],i%C*cw+px[i],(i/C|0)*ch+py[i])}}
@@ -76,12 +74,12 @@ const step=now=>{const dt=Math.min(2,(now-old)/16.7||1);old=now;let busy=false
     if(px[i]||py[i]||vx[i]||vy[i]){vx[i]=(vx[i]-px[i]*.06*dt)*.84;vy[i]=(vy[i]-py[i]*.06*dt)*.84;px[i]+=vx[i]*dt;py[i]+=vy[i]*dt;if(Math.abs(px[i])+Math.abs(py[i])+Math.abs(vx[i])+Math.abs(vy[i])<.04)px[i]=py[i]=vx[i]=vy[i]=0;else busy=true}}
   paint();live=(busy||!calm.matches)&&!document.hidden?requestAnimationFrame(step):0}
 const wake=()=>{if(!live){old=performance.now();live=requestAnimationFrame(step)}}
-const wear=n=>{look=n;$('look').replaceChildren(names()[n]);const s=document.createElement('small');s.textContent=L('click me to change','clique em mim para mudar');$('look').append(s);$('face').setAttribute('aria-label',L('Portrait of Ricardo in characters: ','Retrato de Ricardo em caracteres: ')+names()[n]+L('. Press for the next look.','. Aperte para o próximo visual.'))
+const wear=n=>{look=n;$('face').setAttribute('aria-label',L('Portrait of Ricardo in characters. Press for the next look.','Retrato de Ricardo em caracteres. Aperte para o próximo visual.'))
   if(calm.matches)shown.fill(n);else{for(let i=0;i<N;i++){late[i]=Math.random()*600;vx[i]+=(Math.random()-.5)*cw*1.5;vy[i]+=(Math.random()-.5)*cw*1.5}morph=performance.now()}wake()}
 addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect();if(!b.width)return;idle=performance.now();goal=3+3*Math.max(-1,Math.min(1,(e.clientX-b.x-b.width/2)/(innerWidth*.35)))
   const px=e.clientX-b.x,py=e.clientY-b.y;hand=px>-20&&py>-20&&px<b.width+20&&py<b.height+20?{x:px,y:py}:null;wake()})
 for(const t of ['pointerup','pointercancel','pointerleave'])document.addEventListener(t,e=>{if(e.pointerType!=='mouse'||t==='pointerleave')hand=null})
-$('face').onclick=()=>wear((look+1)%6)
+$('face').onclick=()=>wear((look+1)%4)
 document.addEventListener('visibilitychange',wake);new ResizeObserver(size).observe($('me'))
 
 // ---- The terminal ----
@@ -108,7 +106,7 @@ const IN='https://www.linkedin.com/in/ricardo-gontarz-b3192b225/',GH='https://gi
 const run={
   help(){say(L(`whoami      who I am
 career      how I got here
-look 1      my looks, from 1 to 6
+look 1      my looks, from 1 to 4
 luna        find my cat
 projects    where to see my work
 contact     talk to me
@@ -116,7 +114,7 @@ building    walk through my 3D portfolio
 lang pt     português
 clear       empty the screen`,`whoami      quem eu sou
 career      como cheguei aqui
-look 1      meus visuais, de 1 a 6
+look 1      meus visuais, de 1 a 4
 luna        ache a minha gata
 projects    onde ver o meu trabalho
 contact     fale comigo
@@ -140,9 +138,9 @@ Entrei para fazer entrada de dados. Hoje faço parte da engenharia e, em 2026, t
 * |        Engenharia de software
 * |        Entrada de dados na SubBase
 |/
-*    2022  Começo a faculdade na UTFPR`),L('Career as a git log','Carreira como um git log'));say(L('Type look 1 to see me on day one.','Digite look 1 para me ver no primeiro dia.'),'y')},
-  look(v){const n=+v||0;if(v&&![1,2,3,4,5,6].includes(n)){say(L('I have six looks: look 1 to look 6.','Tenho seis visuais: look 1 até look 6.'));return}
-    wear(n?n-1:(look+1)%6);say([L('Day one at university. No beard, big backpack.','Primeiro dia de faculdade. Sem barba, mochila grande.'),L('Data entry. The beard is loading.','Entrada de dados. A barba está carregando.'),L('Engineer. Headphones on, glasses on.','Engenharia. De fone e de óculos.'),L('Mid level. Somebody bought a blazer.','Pleno. Alguém comprou um blazer.'),L('Degree done. The cap does not fit the hair.','Formatura. O capelo não coube no cabelo.'),L('Today.','Hoje.')][look])},
+*    2022  Começo a faculdade na UTFPR`),L('Career as a git log','Carreira como um git log'));say(L('Type look 1 to see me as a new engineer.','Digite look 1 para me ver no começo da engenharia.'),'y')},
+  look(v){const n=+v||0;if(v&&![1,2,3,4].includes(n)){say(L('I have four looks: look 1 to look 4.','Tenho quatro visuais: look 1 até look 4.'));return}
+    wear(n?n-1:(look+1)%4);say([L('Engineer. Headphones on, glasses on.','Engenharia. De fone e de óculos.'),L('Mid level. Somebody bought a blazer.','Pleno. Alguém comprou um blazer.'),L('Degree done. The cap does not fit the hair.','Formatura. O capelo não coube no cabelo.'),L('Today.','Hoje.')][look])},
   luna(){luna=1+Math.floor(Math.random()*6);tries=0;say(L('Luna is hiding on one of six floors. Which one? 1 to 6.','A Luna está escondida em um de seis andares. Qual? De 1 a 6.'),'y');ask=seek},
   lily(){art(LILY,L('Lily asleep in a cardboard box','Lily dormindo em uma caixa de papelão'));say(L('Lily is busy.','A Lily está ocupada.'))},
   projects(){say(L(`[My repositories](${GH}?tab=repositories) have the code. The top floor of [my building](./#floor-6) shows them working.`,`[Meus repositórios](${GH}?tab=repositories) têm o código. O último andar do [meu prédio](./#floor-6) mostra os projetos funcionando.`))},
@@ -167,14 +165,14 @@ const enter=raw=>{const line=raw.trim();if(!line)return
   else{const near=Object.keys(run).find(k=>k!=='sudo'&&low.length>2&&k.startsWith(low.slice(0,3)));say('').append(L('No command called ','Não existe o comando ')+line.slice(0,40)+'. '+(near?L(`Did you mean ${near}?`,`Você quis dizer ${near}?`):L('Type help to see them all.','Digite help para ver todos.')))}
   chips();out.scrollTop=from.isConnected?Math.max(0,from.offsetTop-out.offsetTop-12):0}
 const chips=()=>$('tries').replaceChildren(...(ask===seek?['1','2','3','4','5','6']:['help','career','look','luna','projects','contact','building']).map(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>{enter(c);if(mouse)cmd.focus()};return b}))
-const words=()=>{document.documentElement.lang=lang==='pt'?'pt-BR':'en';cmd.placeholder=L('Type a command','Digite um comando');cmd.setAttribute('aria-label',L('Command','Comando'));out.setAttribute('aria-label',L('Terminal output','Saída do terminal'));$('home').textContent=L('3D building','Prédio em 3D');chips();const n=look;$('look').firstChild?wear(n):0}
+const words=()=>{document.documentElement.lang=lang==='pt'?'pt-BR':'en';cmd.placeholder=L('Type a command','Digite um comando');cmd.setAttribute('aria-label',L('Command','Comando'));out.setAttribute('aria-label',L('Terminal output','Saída do terminal'));$('home').textContent=L('3D building','Prédio em 3D');chips();wear(look)}
 
 document.querySelector('form').onsubmit=e=>{e.preventDefault();const v=cmd.value;cmd.value='';enter(v)}
 cmd.onkeydown=e=>{
   if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();at=Math.max(0,Math.min(past.length,at+(e.key==='ArrowUp'?-1:1)));cmd.value=past[at]??''}
   else if(e.key==='Tab'&&!e.shiftKey&&cmd.value){const hit=Object.keys(run).filter(k=>k.startsWith(cmd.value.toLowerCase()));if(hit.length===1){e.preventDefault();cmd.value=hit[0]}}}
 out.onclick=e=>{if(mouse&&!e.target.closest('a')&&!String(getSelection()))cmd.focus()}
-words();wear(5);run.whoami();say(L('Type a command below, or press a button.','Digite um comando abaixo ou aperte um botão.'),'y')
+words();run.whoami();say(L('Type a command, press a button, or click my portrait.','Digite um comando, aperte um botão ou clique no meu retrato.'),'y')
 if(mouse)cmd.focus()
 </script>
 </body>
