@@ -7,6 +7,12 @@
 <meta name="description" content="Ricardo Gontarz is a software engineer who graduated from UTFPR in 2026 and builds software for construction companies.">
 <meta property="og:title" content="Ricardo Gontarz, software engineer">
 <meta property="og:description" content="A 3D building that tells my story, one floor at a time. Every floor has something to play with.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ricardogontarz.github.io/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A colourful 3D building with six open floors, next to the name Ricardo Gontarz, software engineer.">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://ricardogontarz.github.io/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -153,6 +159,8 @@ textarea{display:block;width:100%;resize:vertical;min-height:104px;border:1.5px 
 .card{display:contents}
 .tale{position:relative;max-width:560px;margin:auto;background:var(--paper);border-radius:20px;padding:20px;box-shadow:0 22px 60px #0b1a2a3d}
 .stage{position:sticky;top:0;height:100svh;display:flex;align-items:flex-end;pointer-events:none;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+.stage>*{transition:opacity .25s}body:not(.nogl) .floor:not(.here) .stage>*{opacity:0;pointer-events:none}
+.hero .btns{gap:8px}.hero .btn{padding:0 14px;font-size:15px}
 .nogl .stage{position:static;height:auto;margin-top:12px}
 .demo,#projects{pointer-events:auto;width:100%;max-width:560px;margin:0 auto;padding:14px;border-radius:20px;background:var(--paper);box-shadow:0 12px 44px #0b1a2a52}
 .demo>p:first-child b{font-size:16px}.demo button,.demo .pick button{min-height:48px}.say{font-size:15px;line-height:1.35;margin-top:8px;padding:9px 12px}
@@ -162,6 +170,22 @@ textarea{display:block;width:100%;resize:vertical;min-height:104px;border:1.5px 
 #projects.has .pj:not(.on){display:none}#projects.has .pj.on{margin-top:0;border-color:transparent}#projects.has #back{display:flex;width:100%;margin-top:8px;background:var(--ink);color:#fff}
 }
 @media(max-height:500px) and (orientation:landscape){.tale,.demo,#projects{max-width:46vw;margin-left:0}.demo,#projects{max-height:calc(100svh - 84px);overflow:auto}h1{font-size:34px}.hero p{font-size:15px;margin-top:10px}.hero>div{margin-top:76px;max-width:46vw}.btns{margin-top:14px}}
+#seek{position:fixed;z-index:4;right:max(1.6vw,12px);bottom:16px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;transition:opacity .25s,visibility .25s}
+#seek.off{opacity:0;visibility:hidden}.nogl #seek,.nogl .luna{display:none}
+#seek button{gap:8px;min-height:44px;padding:0 14px;border-radius:99px;background:var(--paper);color:var(--ink);box-shadow:0 4px 18px #0b1a2a26}#seek svg{width:22px;height:22px}
+#seek.won button{background:#ffc93d}
+#hint{order:-1;max-width:250px;background:var(--ink);color:#fff;font-weight:600;font-size:15px;line-height:1.35;padding:9px 13px;border-radius:10px;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}#hint.on{opacity:1;visibility:visible}
+@media(max-width:820px) and (orientation:portrait){#seek{top:68px;bottom:auto}#hint{order:1}}
+html:has(dialog[open]){overflow:hidden}
+#short{width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;border:0;border-radius:22px;padding:30px 34px 28px;color:var(--ink);background:var(--paper);box-shadow:0 30px 90px #0b1a2a80}
+#short::backdrop{background:#14202bb0}
+#short header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}#short header button{background:#eef2f5;color:var(--ink);min-height:44px;flex:none}
+#short>p{margin-top:8px;font-size:18px;max-width:56ch}
+#short .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 34px;margin-top:22px}
+#short h3{font-size:16px;color:var(--hot);margin-bottom:8px}
+#short ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:16px;line-height:1.4}#short li b{display:block}
+#short li a{font-weight:700}#short .btns{margin-top:24px}#short .btns .lite{background:#eef2f5}
+@media(max-width:620px){#short{padding:18px}#short h2{font-size:30px;align-self:center}#short>p{margin-top:4px}#short .cols{grid-template-columns:minmax(0,1fr);gap:16px}#short>p{font-size:16px}#short ul{font-size:15px;gap:8px}#short .btns{margin-top:18px;gap:8px}#short .btns .btn{flex:1;padding:0 10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -173,8 +197,8 @@ textarea{display:block;width:100%;resize:vertical;min-height:104px;border:1.5px 
 <main>
 <section class="hero stop" id="start"><div>
 <h1>A software engineer, built floor by floor</h1>
-<p>I'm Ricardo Gontarz. This building is my story so far, from my first day at university to the work I do now. Every floor has something to play with.</p>
-<div class="btns"><a class="btn dark" href="#floor-1">Start on the ground floor</a><a class="btn lite" href="#floor-6">See my projects</a></div>
+<p>I'm Ricardo Gontarz. This building is my story so far, from my first day at university to the work I do now. Every floor has something to play with.<span class="luna"> Luna the cat is hiding on all of them.</span></p>
+<div class="btns"><a class="btn dark" href="#floor-1">Start on the ground floor</a><a class="btn lite" href="#floor-6">See my projects</a><button class="btn lite" id="quick">30-second version</button></div>
 </div></section>
 
 <section class="floor stop" id="floor-1" style="--c:#ff8a5c"><article class="card"><div class="tale">
@@ -231,8 +255,47 @@ textarea{display:block;width:100%;resize:vertical;min-height:104px;border:1.5px 
 <div class="plain"><a href="https://www.linkedin.com/in/ricardo-gontarz-b3192b225/">LinkedIn</a><a href="https://github.com/ricardogontarz">GitHub</a></div>
 </div></section>
 </main>
+<div id="seek" class="off"><button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#7b767d" d="M4 3l5 3.4a9 9 0 0 1 6 0L20 3l.6 8.6a8.6 8.6 0 1 1-17.2 0z"/><circle cx="8.7" cy="12.5" r="1.7" fill="#6fb1ee"/><circle cx="15.3" cy="12.5" r="1.7" fill="#6fb1ee"/><path fill="#fff" d="M10.8 16h2.4L12 17.4z"/></svg><span id="count">Find Luna</span></button><p id="hint" role="status"></p></div>
+<dialog id="short" aria-labelledby="shorth"><header><h2 id="shorth">Ricardo Gontarz</h2><button type="button" data-close>Close</button></header>
+<p>Software engineer from Paraná, Brazil. I build software for construction companies at SubBase, and I graduated from UTFPR in 2026.</p>
+<div class="cols"><div><h3>My path</h3><ul><li><b>2022, university</b><span>Started Software Engineering at UTFPR and tutored linear algebra.</span></li><li><b>SubBase</b><span>Joined in data entry, moved into engineering while still studying, then got promoted to mid level.</span></li><li><b>2026, degree</b><span>Graduated with a thesis on AI that reads scanned receipts, tested on 347 of them.</span></li></ul></div>
+<div><h3>What I do</h3><ul><li><span>I work on every layer: the screen, the server and the database. I plan the change, test it, review it with others and release it.</span></li></ul>
+<h3 style="margin-top:18px">What I made</h3><ul><li><a href="https://github.com/ricardogontarz/shoreline-releases/releases/latest">Shoreline</a><span>, a Mac app that turns the trackpad's edges into controls.</span></li><li><a href="https://github.com/ricardogontarz/TCC">Receipt reader</a><span>, my thesis project.</span></li><li><a href="#floor-6" data-pick="2">Balanced tree</a><span>, a search tree that stays quick.</span></li></ul></div></div>
+<div class="btns"><a class="btn dark" href="#contact">Write to me</a><a class="btn lite" href="https://www.linkedin.com/in/ricardo-gontarz-b3192b225/">LinkedIn</a><a class="btn lite" href="https://github.com/ricardogontarz">GitHub</a></div></dialog>
 
 <script>const PT={
+" Luna the cat is hiding on all of them.": " A gata Luna está escondida em todos eles.",
+"Luna the cat is hiding on all of them.": "A gata Luna está escondida em todos eles.",
+"30-second version": "Versão de 30 segundos",
+"Close": "Fechar",
+"Software engineer from Paraná, Brazil. I build software for construction companies at SubBase, and I graduated from UTFPR in 2026.": "Profissional de engenharia de software do Paraná. Desenvolvo software para construtoras na SubBase e me formei na UTFPR em 2026.",
+"My path": "Minha trajetória",
+"SubBase": "SubBase",
+"Started Software Engineering at UTFPR and tutored linear algebra.": "Comecei Engenharia de Software na UTFPR e dei monitoria de álgebra linear.",
+"Joined in data entry, moved into engineering while still studying, then got promoted to mid level.": "Comecei na entrada de dados, passei para a engenharia ainda na faculdade e depois veio a promoção a pleno.",
+"Graduated with a thesis on AI that reads scanned receipts, tested on 347 of them.": "Me formei com um TCC sobre IA que lê recibos escaneados, testada em 347 deles.",
+"What I do": "O que eu faço",
+"I work on every layer: the screen, the server and the database. I plan the change, test it, review it with others and release it.": "Trabalho em todas as camadas: a tela, o servidor e o banco de dados. Planejo a mudança, testo, reviso com outras pessoas e lanço.",
+"What I made": "O que eu criei",
+", a Mac app that turns the trackpad's edges into controls.": ", um app para Mac que transforma as bordas do trackpad em controles.",
+", my thesis project.": ", o projeto do meu TCC.",
+", a search tree that stays quick.": ", uma árvore de busca que continua rápida.",
+"Write to me": "Fale comigo",
+"Find Luna": "Ache a Luna",
+"Luna {}/6": "Luna {}/6",
+"Luna is hiding on all six floors. Can you find her?": "A Luna está escondida nos seis andares. Você consegue achar?",
+"Look behind the columns.": "Olhe atrás das colunas.",
+"Look under the desk.": "Olhe embaixo da mesa.",
+"Look behind the server.": "Olhe atrás do servidor.",
+"Look behind the release line.": "Olhe atrás da linha de lançamento.",
+"Look behind the graduation cap.": "Olhe atrás do capelo.",
+"Look in the boxes, under the tables and by the plant.": "Olhe nas caixas, embaixo das mesas e perto da planta.",
+"You found her here. Try floor {}.": "Aqui você já achou. Tente o andar {}.",
+"Found her! {} of 6.": "Achou! {} de 6.",
+"That's all six! Luna got promoted.": "Achou nos seis! A Luna foi promovida.",
+"Luna got promoted. She's celebrating in the office.": "A Luna foi promovida. Ela está comemorando no escritório.",
+"See Luna's promotion": "Ver a promoção da Luna",
+"Luna, no longer an intern. She stopped hiding.": "Luna, não é mais estagiária. Parou de se esconder.",
 "See my diploma": "Ver meu diploma",
 "My diploma": "Meu diploma",
 "Federal University of Technology, Paraná": "Universidade Tecnológica Federal do Paraná",
@@ -449,6 +512,9 @@ cards.forEach((x,i)=>{x.addEventListener('focusin',()=>app.show(i));x.addEventLi
 $('dip').addEventListener('click',()=>{app.want=3});
 $('back').addEventListener('click',()=>app.show(-1));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&f.pick>=0)app.show(-1)});
+// The short version, also reachable as a link: /#short
+const short=$('short');$('quick').addEventListener('click',()=>short.showModal());if(location.hash==='#short')short.showModal();
+short.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a?.dataset.pick)app.want=+a.dataset.pick;if(a||e.target===short||e.target.closest('[data-close]'))short.close()});
 app.onLang=()=>about(topic);speak(app.lang());
 }
 </script>
@@ -466,7 +532,7 @@ const measure=()=>{const h=innerHeight,m=document.documentElement.scrollHeight-h
 if(!flow.matches){const y=clamp(q.offsetTop+q.offsetHeight*.42-h/2,0,m);marks.push([y,n]);spots.push(y);return}
 const c=q.querySelector('.tale').getBoundingClientRect(),top=c.top+scrollY,end=c.bottom+scrollY,a=top-h*.6,z=Math.max(a+1,q.offsetTop+q.offsetHeight-h);marks.push([a,n],[z,n]);spots.push(n===6?end+h*.1:end-h+20)})};
 const where=()=>{const y=scrollY;let i=0;while(i<marks.length-2&&y>marks[i+1][0])i++;const [a,p]=marks[i],[c,q]=marks[i+1]||marks[i];return p+(q-p)*clamp((y-a)/Math.max(1,c-a))};
-let shown=-1;const page=s=>{if(s===shown)return;shown=s;bar.style.transform=`scaleX(${s/7})`;const n=Math.round(s);document.getElementById('lift').classList.toggle('off',n<1||n>6);lift.forEach((a,i)=>i+1===n?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+let shown=-1;const page=s=>{if(s===shown)return;shown=s;bar.style.transform=`scaleX(${s/7})`;const n=Math.round(s);document.getElementById('lift').classList.toggle('off',n<1||n>6);stops.forEach((q,i)=>q.classList.toggle('here',i===n));lift.forEach((a,i)=>i+1===n?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
 
 let gl=null;
 try{gl=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){canvas.remove()}
@@ -605,7 +671,9 @@ const lily=cat({name:'Lily',fur:'#83766a',dark:'#38312c',belly:'#ab9d8d',mask:'#
 spots:[[.2,.04,2.25,-.25,-1,0,1],[1.35,.02,2.23,.3,-1,1,1],[2.25,.14,1.35,-.5],[.32,.47,1.08,.25],[-1.3,.05,1.65,.9],[-1.28,.87,-.92,.3,0],[-.25,.65,1.1,.3]]}),peeks=[[-.42,.8,-.86,-.55],[.84,.8,-.82,-.25],[1.86,.02,-.88,.35],[-2.2,.8,-.85,.35]];
 const luna=cat({name:'Luna',fur:'#c0b6ac',dark:'#5f5b64',belly:'#d3cac0',mask:'#7b767d',muzzle:'#c9c0ba',nose:'#8a6258',ear:'#6c6870',eye:'#6fb1ee',tail:'#77727a',leg:'#837e85',collar:'#2f6fed',wide:.84,long:1.06,face:.94,speed:3.3,wait:13,breath:2.2,shy:true,
 spots:[[1.35,.02,2.23,.3,-1,1],[.95,.02,-1.15,-.1],[.25,.02,1.05,.3],[2.72,.02,-1.35,-.5],[-1.7,.02,-1.1,.4]]});
-app.pets=pets;
+app.pets=pets;for(const o of pets){const h=o.hat=live(group(o.head));add(new THREE.SphereGeometry(.052,14,8,0,6.3,0,1.57),'#ffd23f',0,0,0,h);cyl(.07,.008,'#ffd23f',0,.002,.012,h,18);h.position.set(0,.078*o.face,.012);h.visible=false}
+// Found on every floor: Luna gets a hard hat, comes out into the open and stops hiding
+let cheer=0,due=false;app.promote=()=>{pets.forEach(o=>o.hat.visible=true);luna.spots.splice(0,9,[2.25,.14,1.35,-.5],[-1.3,.05,1.65,.9],[1.35,.02,2.23,.3,-1,1],[2,.02,.3,.4]);due=true};
 
 // Shoreline: a finger works the trackpad edges and the screen answers
 g=prop(r,-1.28,Y,-1.15,.85,1.2,.8);g.userData.view=[-1.28,1.2,-1.1,3.1,4.7];
@@ -663,7 +731,8 @@ if(calm||pick===0||pick<0&&odd%4===0){const m=app.macStep(calm?null:t),n=m.mode,
 const X=n===0?-.43:n===1?.43:n<4?mix(-.34,.34,u):Math.sin(u*3)*.15,Z=n===0?mix(.7,1.02,u):n===1?mix(1.02,.7,u):n===2?.65:n===3?1.07:.86,k=calm?1:Math.min(1,q*2.1);tipf.position.x=mix(tipf.position.x,X,k);tipf.position.z=mix(tipf.position.z,Z,k)}
 if(calm||pick===1||pick<0&&odd%4===2)sayRead=reading(calm?10.5:(pick===1?e:t)%loop);
 const span=steps.length*pace+4,sayTree=grow(pick===2&&!calm?e%span:span);
-if(calm||pick===3||odd%90===1)paint(pick===3&&!calm?e:99);if(!calm)party(pick===3?e:0);
+if(calm||pick===3||odd%90===1)paint(pick===3&&!calm?e:99);if(due&&Math.abs(s-6)<.3){due=false;const at=luna.spots.find(q=>near2([q[0],q[2]],[lily.to[0],lily.to[2]])>.6);if(calm)luna.to=at;else{luna.go(at,t);cheer=t+luna.took;bits.position.set(at[0]+2.52,at[1]-.9,at[2]+2.4)}}
+if(!calm){if(pick===3){cheer=0;bits.position.set(0,0,0);party(e)}else party(cheer&&t>cheer?t-cheer+3.05:0)}
 app.caption=[sayMac,sayRead,sayTree,e<3&&!calm?'2022 to 2026, one floor at a time':'Graduated in 2026'][pick]||'';
 props.forEach((o,i)=>{o.scale.setScalar(mix(o.scale.x,i===hover&&pick!==i?1.08:1,Math.min(1,q*1.6)));const d=o.userData.dot;d.visible=pick<0;d.scale.setScalar(1+.35*Math.sin(t*3+i))});
 globe.rotation.y=t*.7;plant.rotation.z=Math.sin(t*.9)*(pick===2?.008:.02);pets.forEach(o=>{if(!calm&&t>o.next&&!(o===lily&&pick>=0))o.roam(t);o.move(t,q)});const d=new Date;mm.rotation.z=-d.getMinutes()/30*Math.PI;hh.rotation.z=-(d.getHours()%12+d.getMinutes()/60)/6*Math.PI;
@@ -679,6 +748,16 @@ box(1.6,.8,1.4,'#c9ccd0',-1.8,.5,-1.2,roof);for(let i=0;i<4;i++)add(new THREE.Ic
 
 // Everything is in place: join the still parts, then get every room ready so none of them stutters in
 for(const o of [truck,crane,jib,hook,rope,load,tower,roof])live(o);floors.forEach(({f,fit,man})=>{live(f);live(fit);live(man);[f,fit,man].forEach(bake)});[scene,truck,crane,jib,roof,...props,...pets.flatMap(o=>[o.g,o.body,o.head,o.eyes,o.tail,o.paws])].forEach(bake);
+// Hide and seek: Luna is on every floor. The first five are still copies of her, the sixth is the real one
+const luna=pets[1],seek=document.getElementById('seek'),hintEl=document.getElementById('hint'),caught=new Set();{const [to,sit]=[luna.to,luna.sit];luna.to=luna.spots[1];luna.sit=0;luna.head.name='head';luna.tail.name='tail';luna.move(0,1);
+app.hides=[[-.9,.02,-.2,.5],[.5,.02,0,.7],[.72,.02,-.35,.6],[1.3,.02,-.6,.9],[.55,.02,-1.3,.5]].map(([x,y,z,w],n)=>{const g=luna.g.clone(true);g.position.set(x,y,z);g.rotation.y=w;g.scale.setScalar(1.3);g.userData={live:true};floors[n].fit.add(g);return{g,y,at:-1,head:g.getObjectByName('head'),tail:g.getObjectByName('tail')}});luna.to=to;luna.sit=sit;luna.move(0,1)}
+let hush=0;const hint=(...m)=>{app.put('hint',...m);hintEl.classList.add('on');clearTimeout(hush);hush=setTimeout(()=>hintEl.classList.remove('on'),6500)};
+const tally=()=>caught.size>5?app.put('count',"See Luna's promotion"):caught.size?app.put('count','Luna {}/6',caught.size):app.put('count','Find Luna');
+const found=n=>{if(caught.has(n))return false;caught.add(n);tally();if(caught.size>5){seek.classList.add('won');app.promote();if(n<6)hint("Luna got promoted. She's celebrating in the office.");else hintEl.classList.remove('on')}else hintEl.classList.remove('on');return true};
+const foundSay=()=>caught.size>5?["That's all six! Luna got promoted."]:['Found her! {} of 6.',caught.size];
+seek.firstElementChild.addEventListener('click',()=>{const n=Math.round(s);if(caught.size>5){scrollTo({top:spots[6],behavior:calm?'auto':'smooth'});return}
+if(caught.has(n))hint('You found her here. Try floor {}.',[1,2,3,4,5,6].find(i=>!caught.has(i)));else hint(['Look behind the columns.','Look under the desk.','Look behind the server.','Look behind the release line.','Look behind the graduation cap.','Look in the boxes, under the tables and by the plant.'][n-1])});
+let told=false;const greetSeek=n=>{const on=n>0&&n<7;seek.classList.toggle('off',!on);if(on&&!told){told=true;hint('Luna is hiding on all six floors. Can you find her?')}};
 // Camera and daylight, one entry for each stop
 const shots=[[.62,31,7.4,.2],...[.5,.86,.56,.9,.52,.84].map((a,i)=>i===5?[.24,10.4,i*H+1.15,.4]:[a,15,i*H+1.5,.2]),[.45,33,7.5,.16]];
 const day=[['#8fc9ea','#ffe3c4','#ffd9ad',2.5,1.6,0],['#74bdec','#e6f3f8','#fff1dc',2.8,1.7,0],['#5fb2ea','#dff1fa','#fffaf0',3,1.8,0],['#62b1e6','#e4f2f6','#fff6e2',3,1.8,0],['#7db4e0','#ffe9c9','#ffe3b0',2.8,1.6,0],['#8f9fd6','#ffc79a','#ffc080',2.6,1.4,.25],['#6d67ae','#ff9f76','#ff9a5e',2.1,1.15,.6],['#0c1436','#333c78','#8fa4ff',.75,.6,1]]
@@ -694,7 +773,8 @@ const free=n=>{const c=tales[n]?.getBoundingClientRect(),d=docks[n]?.getBounding
 let shade=0,clock=0;const draw=(t,dt)=>{clock=t;const soft=r=>calm?1:1-Math.exp(-dt*r);
 const goal=where();s=calm?goal:mix(s,goal,1-Math.exp(-dt*6));if(Math.abs(s-goal)<.0004)s=goal;
 const i=Math.min(6,Math.floor(s)),u=ease(s-i),S=small?tallShots:wideShots,k=n=>mix(S[i][n],S[i+1][n],u),d=n=>mix(day[i][n],day[i+1][n],u);
-page(s);
+page(s);greetSeek(Math.round(s));
+app.hides.forEach((o,n)=>{const u=o.at<0?0:calm?1:clamp((t-o.at)/.8);o.g.visible=u<1&&Math.abs(n+1-s)<1.2;if(!o.g.visible||calm)return;o.head.rotation.y=Math.sin(t*.9+n)*.4;o.tail.rotation.y=.7+Math.sin(t*1.6+n)*.3;o.g.position.y=o.y+Math.sin(u*Math.PI*.8)*.8;o.g.scale.setScalar(1.3*(1-clamp(u*2.5-1.5)));if(u)o.g.rotation.y+=dt*9});
 // Light and sky
 c1.lerpColors(day[i][0],day[i+1][0],u);c2.lerpColors(day[i][1],day[i+1][1],u);
 const g=`linear-gradient(#${c1.getHexString()},#${c2.getHexString()} 78%)`;if(g!==sig)sky.style.background=sig=g;
@@ -722,7 +802,7 @@ const w=vw,h=vh,hero=small?1-clamp(s):0,fin=small?clamp(s-6):0;
 if(small){const q=free(clamp(Math.round(s),1,6));rise=calm?q:mix(rise,q,soft(5))}
 cam.setViewOffset(w,h,small?0:-w*.18,small?h*mix(mix(rise,-.24,hero),.16,fin):0,w,h);
 gl.shadowMap.needsUpdate=calm||(shade^=1)===1;gl.render(scene,cam);
-if(talk&&t>talk.until)talk=null;const who=near>.6?talk?.o||(st.pick<0&&hover<0?pets[hoverPet]:null):null;if(who){const m=app.tr(talk?talk.say:who.name);if(tip.textContent!==m)tip.textContent=m;who.g.getWorldPosition(tipAt);tipAt.y+=.42;tipAt.project(cam);const half=8+tip.offsetWidth/2;tip.style.opacity=1;tip.style.transform=`translate(${Math.min(w-half,Math.max(half,(tipAt.x+1)/2*w))}px,${Math.max(108,(1-tipAt.y)/2*h)}px) translate(-50%,-100%)`;return}
+if(talk&&!talk.until){talk.until=t+3.2;if(calm)setTimeout(go,3300)}if(talk&&t>talk.until)talk=null;const who=talk?.floor?talk.floor===Math.round(s)?talk.o:null:near>.6?talk?.o||(st.pick<0&&hover<0?pets[hoverPet]:null):null;if(who){const m=app.tr(...[].concat(talk?talk.say:who.name));if(tip.textContent!==m)tip.textContent=m;who.g.getWorldPosition(tipAt);tipAt.y+=.42;tipAt.project(cam);const half=8+tip.offsetWidth/2;tip.style.opacity=1;tip.style.transform=`translate(${Math.min(w-half,Math.max(half,(tipAt.x+1)/2*w))}px,${Math.max(108,(1-tipAt.y)/2*h)}px) translate(-50%,-100%)`;return}
 const on=st.pick>=0,n=on?st.pick:hover,o=near>.6&&props[n],c=on?app.caption:o&&app.projects[n].n;tip.style.opacity=o&&c?1:0;
 if(o&&c){const m=Array.isArray(c)?app.tr(c[0],c[1]):app.tr(c);if(tip.textContent!==m)tip.textContent=m;o.getWorldPosition(tipAt);tipAt.y+=on?-.1:o.userData.h+.2;tipAt.project(cam);const half=8+tip.offsetWidth/2,X=on&&!small?w*.68:(tipAt.x+1)/2*w,top=small?docks[6].getBoundingClientRect().top:h;
 tip.style.transform=`translate(${Math.min(w-half,Math.max(half,X))}px,${on?small?top-12:h-24:Math.max(108,(1-tipAt.y)/2*h)}px) translate(-50%,-100%)`}};
@@ -745,9 +825,12 @@ const over=e=>{if(Math.abs(s-6)>.45||e.target.closest?.('a,button,input,select,.
 // Whichever is in front answers, a cat or a project
 const petAt=e=>{if(Math.abs(s-6)>.45||e.target.closest?.('a,button,input,textarea,.card'))return -1;pt.set(e.clientX/innerWidth*2-1,1-e.clientY/vh*2);ray.setFromCamera(pt,cam);let o=ray.intersectObjects([...props,...pets.map(q=>q.g)],true)[0]?.object;while(o&&o.userData.pet===undefined&&o.userData.p===undefined)o=o.parent;return o?.userData.pet??-1};
 app.petAt=i=>{const v=pets[i].g.getWorldPosition(new THREE.Vector3());v.y+=.2;v.project(cam);return [(v.x+1)/2*innerWidth,(1-v.y)/2*vh]};
-const greet=i=>{const o=pets[i],t=clock;talk={o,until:t+3.2,say:o.to[6]?'Lily, intern. If it fits, she sits.':o.shy?'You found Luna! Our other intern is off to hide again.':'Lily, intern. Looking for a better place to nap.'};if(!calm)setTimeout(()=>o.roam(clock),o.shy?550:1100);go()};
-addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;hoverPet=petAt(e);hover=hoverPet>=0?-1:over(e);document.body.style.cursor=hover>=0||hoverPet>=0?'pointer':'';if(calm)go()},{passive:true});
-addEventListener('click',e=>{const c=petAt(e);if(c>=0){greet(c);return}const q=over(e);if(q>=0){app.show(q);return}if(st.pick>=0&&!e.target.closest?.('a,button,.card')){app.show(-1);return}const n=hit(e);if(n>=0&&n+1!==Math.round(s))scrollTo({top:spots[n+1],behavior:calm?'auto':'smooth'})});
+const greet=i=>{const o=pets[i],had=caught.size>5;talk={o,say:o.shy&&found(6)?foundSay():o.shy&&had?'Luna, no longer an intern. She stopped hiding.':o.to[6]?'Lily, intern. If it fits, she sits.':o.shy?'You found Luna! Our other intern is off to hide again.':'Lily, intern. Looking for a better place to nap.'};if(!calm)setTimeout(()=>o.roam(clock),o.shy?550:1100);go()};
+// The hidden copy on the floor in view. The nearest one to the pointer counts even if something stands in front of her
+const hidAt=e=>{const n=Math.round(s);if(n<1||n>5||caught.has(n)||Math.abs(s-n)>.45||e.target.closest?.('a,button,input,textarea,label,.tale,.demo'))return 0;pt.set(e.clientX/innerWidth*2-1,1-e.clientY/vh*2);ray.setFromCamera(pt,cam);return ray.intersectObject(app.hides[n-1].g,true).length?n:0};
+app.hidAt=i=>{const v=app.hides[i-1].g.getWorldPosition(new THREE.Vector3());v.y+=.25;v.project(cam);return [(v.x+1)/2*innerWidth,(1-v.y)/2*vh]};
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.target.closest?.('dialog'))return;hoverPet=petAt(e);hover=hoverPet>=0?-1:over(e);document.body.style.cursor=hover>=0||hoverPet>=0||hidAt(e)?'pointer':'';if(calm)go()},{passive:true});
+addEventListener('click',e=>{if(e.target.closest?.('dialog'))return;const l=hidAt(e);if(l){const o=app.hides[l-1];o.at=clock;found(l);talk={o,floor:l,say:foundSay()};go();return}const c=petAt(e);if(c>=0){greet(c);return}const q=over(e);if(q>=0){app.show(q);return}if(st.pick>=0&&!e.target.closest?.('a,button,.card')){app.show(-1);return}const n=hit(e);if(n>=0&&n+1!==Math.round(s))scrollTo({top:spots[n+1],behavior:calm?'auto':'smooth'})});
 // Links to a floor land where that floor is in view, not at the top of its section
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const n=stops.findIndex(x=>'#'+x.id===a.getAttribute('href'));if(n<0)return;e.preventDefault();history.replaceState(null,'',a.getAttribute('href'));scrollTo({top:spots[n],behavior:calm?'auto':'smooth'})});
 resize();
