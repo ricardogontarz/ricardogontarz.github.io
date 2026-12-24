@@ -51,7 +51,7 @@ a{color:inherit;text-underline-offset:4px}
 section{position:relative;padding:0 max(5vw,16px)}
 .hero{min-height:115vh;min-height:115svh;display:flex;align-items:flex-start}
 .hero>div{max-width:min(620px,48vw);margin-top:15vh}
-@media(min-width:821px) and (max-width:1240px){.hero>div{max-width:39vw}}
+@media(min-width:821px) and (max-width:1240px) and (orientation:landscape){.hero>div{max-width:39vw}}
 .hero p{font-size:20px;margin-top:20px;max-width:min(46ch,38vw);font-weight:500}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .btn,button{font:600 16px/1.2 Figtree,system-ui,sans-serif;min-height:46px;border:0;border-radius:10px;padding:0 20px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;transition:transform .15s,background .15s}
@@ -76,7 +76,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--hot);cursor
 .say.no{background:#ffdccd;color:#7d2303}
 .say.idle{background:#fff;color:var(--ink)}
 .scr{display:block;width:100%;border-radius:10px;margin-bottom:12px}
-@media(min-width:821px){body:not(.nogl) .scr{display:none}}
+@media(min-width:1101px),(min-width:821px) and (orientation:landscape){body:not(.nogl) .scr{display:none}}
 .pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .pick button,.seg button{background:#fff;color:var(--ink);padding:0 10px;font-size:15px;box-shadow:inset 0 0 0 1.5px #c3ccd3}
 .pick button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
@@ -124,7 +124,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--hot);cursor
 .end>div{max-width:min(560px,48vw)}
 .end small{display:block;margin-top:26px;font-size:15px;text-shadow:0 1px 10px #0a1030}
 
-@media(max-width:820px){
+@media(max-width:820px),(max-width:1100px) and (orientation:portrait){
 #lift{display:none}
 .top a{padding:0 12px;font-size:15px}
 .hero{min-height:120svh}
@@ -140,19 +140,19 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--hot);cursor
 .end>div{max-width:none}
 }
 @media(max-width:820px) and (max-height:700px){h1{font-size:38px}.hero p{font-size:16px}.hero>div{margin-top:78px}}
-@media(max-width:420px){.top nav a:first-child,.top>a i{display:none}.top a{padding:0 9px}.top>a{padding:0 14px}}
+@media(max-width:520px){.top nav a:first-child,.top>a i{display:none}.top a{padding:0 9px}.top>a{padding:0 14px}}
 .reach{--c:#ffc93d;width:min(480px,100%);background:var(--paper);color:var(--ink);border-radius:20px;padding:28px 32px 18px;box-shadow:0 22px 60px #0006}.end .reach h2{color:var(--ink);text-shadow:none}.end .reach p{font-size:17px;margin-top:10px;max-width:none;text-shadow:none}
 .reach .pick{margin-top:16px}.reach label{display:block;font-weight:600;margin:14px 0 6px}
 textarea{display:block;width:100%;resize:vertical;min-height:104px;border:1.5px solid #8a97a1;border-radius:10px;padding:10px 12px;font:500 16px/1.45 Figtree,system-ui,sans-serif;color:var(--ink);background:#fff}
 #send{width:100%;margin-top:12px}.end .reach .note{font-size:15px;color:var(--soft);line-height:1.4}
 .plain{display:flex;gap:22px;margin-top:6px}.plain a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
-@media(max-width:820px),(max-height:500px){.reach{padding:18px 18px 8px}.end{padding-block:46svh 12px}.reach .pick button{padding:0 4px}}
+@media(max-width:820px),(max-height:500px),(max-width:1100px) and (orientation:portrait){.reach{padding:18px 18px 8px}.end{padding-block:46svh 12px}.reach .pick button{padding:0 4px}}
 @media(max-height:500px) and (orientation:landscape){.end{padding-top:80px}.end .reach{max-width:46vw}}
 #pad,#back{display:none}
 @media(pointer:coarse){#pad{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:8px}#pad button{padding:0;background:#fff;box-shadow:inset 0 0 0 1.5px #c3ccd3;font-size:18px;touch-action:manipulation}#pad button:nth-child(6){grid-row:span 2;min-height:100%}.type button{display:none}}
 #sky,#gl{height:100lvh}
 @media(min-width:821px) and (max-height:820px){.card{top:72px;padding:22px 28px}}
-@media(max-width:820px),(max-height:500px){
+@media(max-width:820px),(max-height:500px),(max-width:1100px) and (orientation:portrait){
 #lift{display:none}
 .floor{min-height:0;padding-block:22svh 0}
 .floor::after{content:"";display:block;height:45svh}
@@ -175,7 +175,7 @@ textarea{display:block;width:100%;resize:vertical;min-height:104px;border:1.5px 
 #seek button{gap:8px;min-height:44px;padding:0 14px;border-radius:99px;background:var(--paper);color:var(--ink);box-shadow:0 4px 18px #0b1a2a26}#seek svg{width:22px;height:22px}
 #seek.won button{background:#ffc93d}
 #hint{order:-1;max-width:250px;background:var(--ink);color:#fff;font-weight:600;font-size:15px;line-height:1.35;padding:9px 13px;border-radius:10px;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}#hint.on{opacity:1;visibility:visible}
-@media(max-width:820px) and (orientation:portrait){#seek{top:68px;bottom:auto}#hint{order:1}}
+@media(max-width:1100px) and (orientation:portrait){#seek{top:68px;bottom:auto}#hint{order:1}}
 html:has(dialog[open]){overflow:hidden}
 #short{width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;border:0;border-radius:22px;padding:30px 34px 28px;color:var(--ink);background:var(--paper);box-shadow:0 30px 90px #0b1a2a80}
 #short::backdrop{background:#14202bb0}
@@ -186,6 +186,17 @@ html:has(dialog[open]){overflow:hidden}
 #short ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:16px;line-height:1.4}#short li b{display:block}
 #short li a{font-weight:700}#short .btns{margin-top:24px}#short .btns .lite{background:#eef2f5}
 @media(max-width:620px){#short{padding:18px}#short h2{font-size:30px;align-self:center}#short>p{margin-top:4px}#short .cols{grid-template-columns:minmax(0,1fr);gap:16px}#short>p{font-size:16px}#short ul{font-size:15px;gap:8px}#short .btns{margin-top:18px;gap:8px}#short .btns .btn{flex:1;padding:0 10px}}
+/* Very wide screens keep everything in a centred area; tall ones get bigger text and buttons */
+:root{--z:1;--edge:0px}.top,#lift,#seek,#short,.hero>div,.card,.reach{zoom:var(--z)}#short{max-height:calc((100dvh - 24px)/var(--z))}
+@media(min-width:1400px){:root{--edge:max(0px,(100vw - 190vh)/2)}section{padding-inline:calc(var(--edge) + min(5vw,9.5vh))}
+.top{inset-inline:calc((var(--edge) + min(3vw,5.7vh))/var(--z))}#lift,#seek{right:calc((var(--edge) + min(1.6vw,3vh))/var(--z))}
+@media(min-height:821px){.card{top:calc(13vh/var(--z))}}.hero>div{margin-top:calc(15vh/var(--z))}#tip{font-size:calc(15px*var(--z))}}
+@media(min-width:1800px) and (min-height:1200px){:root{--z:1.25}}
+@media(min-width:2400px) and (min-height:1700px){:root{--z:1.75}}
+/* Short laptop screens: everything a little smaller, so each card fits */
+@media(min-width:821px) and (min-height:501px) and (max-height:740px){:root{--z:.95}}
+@media(min-width:821px) and (min-height:501px) and (max-height:700px){:root{--z:.86}}
+@media(min-width:821px) and (min-height:501px) and (max-height:635px){:root{--z:.78}}
 /* Sliding selectors: .at rests on the chosen option, .to follows the pointer */
 .slide{position:relative}#lift.slide{position:fixed}
 .slide>a,.slide>button,.slide>#lang{z-index:1}.slide>a,.slide>button{position:relative;transition:color .22s,transform .15s}
@@ -204,7 +215,7 @@ html:has(dialog[open]){overflow:hidden}
 @media(hover:hover){.btn:hover::before,button.dark:hover::before{transform:none}.btn:hover,button.dark:hover{box-shadow:0 8px 20px #0b1a2a2e}}
 .btn:focus-visible::before,button.dark:focus-visible::before{transform:none}
 .btn:active,button:active{transform:scale(.96)}
-@media(max-width:820px),(max-height:500px){#projects.has>.at,#projects>.to{display:none}}
+@media(max-width:820px),(max-height:500px),(max-width:1100px) and (orientation:portrait){#projects.has>.at,#projects>.to{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -568,7 +579,7 @@ const tip=document.getElementById('tip'),sky=document.getElementById('sky'),bar=
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t),out=t=>1-(1-t)**3;
 
 // Position in the story: 0 is the hero, 1 to 6 are the floors, 7 is contact.
-const flow=matchMedia('(max-width:820px),(max-height:500px)');let marks=[[0,0]],spots=[0];
+const flow=matchMedia('(max-width:820px),(max-height:500px),(max-width:1100px) and (orientation:portrait)');let marks=[[0,0]],spots=[0];
 const measure=()=>{const h=innerHeight,m=document.documentElement.scrollHeight-h;marks=[[0,0]];spots=[0];stops.forEach((q,n)=>{if(!n)return;if(n===7){marks.push([m,7]);spots.push(Math.min(m,q.firstElementChild.getBoundingClientRect().top+scrollY-72));return}
 if(!flow.matches){const y=clamp(q.offsetTop+q.offsetHeight*.42-h/2,0,m);marks.push([y,n]);spots.push(y);return}
 const c=q.querySelector('.tale').getBoundingClientRect(),top=c.top+scrollY,end=c.bottom+scrollY,a=top-h*.6,z=Math.max(a+1,q.offsetTop+q.offsetHeight-h);marks.push([a,n],[z,n]);spots.push(n===6?end+h*.1:end-h+20)})};
@@ -850,7 +861,7 @@ const dusk=new THREE.Color('#3a4482'),c1=new THREE.Color(),c2=new THREE.Color(),
 let small=false,lens=1,s=0,mx=0,my=0,px=0,py=0,sig='';
 let vw=0,vh=1,rise=0;const tales=stops.map(q=>q.querySelector('.tale')),docks=stops.map(q=>q.querySelector('.stage')?.firstElementChild);
 const wideShots=shots,tallShots=shots.map((q,i)=>i<1||i>5?q:i===5?[.2,14.5,q[2],.34]:[.2,18,q[2]-.2,.42]),aside=[0,0,0,0,0,-.95,0,0];
-const resize=()=>{const w=innerWidth,h=canvas.clientHeight;small=w<=820&&h>w;if(w!==vw||h!==vh){vw=w;vh=h;gl.setPixelRatio(Math.min(devicePixelRatio,small?1.5:1.75));gl.setSize(w,h,false);cam.aspect=w/h}measure()};
+const resize=()=>{const w=innerWidth,h=canvas.clientHeight;small=w<=1100&&h>w;if(w!==vw||h!==vh){vw=w;vh=h;gl.setPixelRatio(Math.min(devicePixelRatio,small?1.5:1.75));gl.setSize(w,h,false);cam.aspect=w/h}measure()};
 // Middle of the space the cards leave free on a phone, so the room is never hidden behind them
 const free=n=>{const c=tales[n]?.getBoundingClientRect(),d=docks[n]?.getBoundingClientRect();if(!c)return .1;const a=c.bottom>vh*.3&&c.top<vh?Math.max(c.top,vh*.45):Math.min(vh,d.top);return .5-(64+a)/2/vh};
 
@@ -878,17 +889,17 @@ glass.emissive.set('#ffca7a');glass.emissiveIntensity=night*.75;
 const m=calm?2:t;jib.rotation.y=.25+Math.sin(m*.16)*.45;const len=3.4+Math.sin(m*.35)*1.1;rope.scale.y=len;rope.position.y=-len/2;load.position.y=-len;load.rotation.y=Math.sin(m*.5)*.4;
 truck.position.set(calm?3:((m*3.2+34)%80)-40,.02,11.6);
 // Camera
-px=mix(px,mx,soft(3));py=mix(py,my,soft(3));const far=small&&(s<.5||s>6.5)?1.18:1,dist=k(1)*(small?1.12:1)*far,ang=k(0)+px*.09,el=k(3)-py*.05,y=k(2);
+px=mix(px,mx,soft(3));py=mix(py,my,soft(3));const far=small&&(s<.5||s>6.5)?1.18:1,back=small?1:Math.max(1,1.35*vh/vw),dist=k(1)*(small?1.12:back)*far,ang=k(0)+px*.09,el=k(3)-py*.05,y=k(2);
 const near=clamp(1-Math.abs(s-6)*1.6),sel=near>.5?props[st.pick]:null;const v=sel?.userData.view;focus.lerp(v?tipAt.set(v[0],v[1]-1.05,v[2]):tipAt.set(small?0:.4,0,0),soft(4.4));
-const wide=1+near*(small?.62:0),zoom=v?mix(wide,v[small?4:3]/dist,near):wide;lens=calm?zoom:mix(lens,zoom,soft(4.4));if(st.pick>=0&&Math.abs(goal-6)>.9)app.show(-1);if(app.want>=0&&Math.abs(goal-6)<.02){app.show(app.want);app.want=-1}
+const wide=1+near*(small?.62:0),zoom=v?mix(wide,v[small?4:3]*back/dist,near):wide;lens=calm?zoom:mix(lens,zoom,soft(4.4));if(st.pick>=0&&Math.abs(goal-6)>.9)app.show(-1);if(app.want>=0&&Math.abs(goal-6)<.02){app.show(app.want);app.want=-1}
 look.set(focus.x*near+(small?mix(aside[i],aside[i+1],u):0),y+focus.y*near,focus.z*near);cam.position.set(look.x+Math.sin(ang)*Math.cos(el)*dist*lens,look.y+Math.sin(el)*dist*lens,look.z+Math.cos(ang)*Math.cos(el)*dist*lens);cam.lookAt(look);
 const w=vw,h=vh,hero=small?1-clamp(s):0,fin=small?clamp(s-6):0;
 if(small){const q=free(clamp(Math.round(s),1,6));rise=calm?q:mix(rise,q,soft(5))}
-cam.setViewOffset(w,h,small?0:-w*.18,small?h*mix(mix(rise,-.24,hero),.16,fin):0,w,h);
+cam.setViewOffset(w,h,small?0:-Math.min(w,h*1.9)*.18,small?h*mix(mix(rise,-.24,hero),.16,fin):0,w,h);
 gl.shadowMap.needsUpdate=calm||(shade^=1)===1;gl.render(scene,cam);
 if(talk&&!talk.until){talk.until=t+3.2;if(calm)setTimeout(go,3300)}if(talk&&t>talk.until)talk=null;const who=talk?.floor?talk.floor===Math.round(s)?talk.o:null:near>.6?talk?.o||(st.pick<0&&hover<0?pets[hoverPet]:null):null;if(who){const m=app.tr(...[].concat(talk?talk.say:who.name));if(tip.textContent!==m)tip.textContent=m;who.g.getWorldPosition(tipAt);tipAt.y+=.42;tipAt.project(cam);const half=8+tip.offsetWidth/2;tip.style.opacity=1;tip.style.transform=`translate(${Math.min(w-half,Math.max(half,(tipAt.x+1)/2*w))}px,${Math.max(108,(1-tipAt.y)/2*h)}px) translate(-50%,-100%)`;return}
 const on=st.pick>=0,n=on?st.pick:hover,o=near>.6&&props[n],c=on?app.caption:o&&app.projects[n].n;tip.style.opacity=o&&c?1:0;
-if(o&&c){const m=Array.isArray(c)?app.tr(c[0],c[1]):app.tr(c);if(tip.textContent!==m)tip.textContent=m;o.getWorldPosition(tipAt);tipAt.y+=on?-.1:o.userData.h+.2;tipAt.project(cam);const half=8+tip.offsetWidth/2,X=on&&!small?w*.68:(tipAt.x+1)/2*w,top=small?docks[6].getBoundingClientRect().top:h;
+if(o&&c){const m=Array.isArray(c)?app.tr(c[0],c[1]):app.tr(c);if(tip.textContent!==m)tip.textContent=m;o.getWorldPosition(tipAt);tipAt.y+=on?-.1:o.userData.h+.2;tipAt.project(cam);const half=8+tip.offsetWidth/2,X=on&&!small?w/2+Math.min(w,h*1.9)*.18:(tipAt.x+1)/2*w,top=small?docks[6].getBoundingClientRect().top:h;
 tip.style.transform=`translate(${Math.min(w-half,Math.max(half,X))}px,${on?small?top-12:h-24:Math.max(108,(1-tipAt.y)/2*h)}px) translate(-50%,-100%)`}};
 
 // If frames run slow, draw slightly fewer pixels. If that doesn't help, sharpness comes back
